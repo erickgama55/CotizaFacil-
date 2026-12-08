@@ -1,0 +1,634 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b17"><meta name="description" content="Cotiza eventos, calcula costos y controla pagos con CotizaFácil."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CotizaFácil"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>CotizaFácil 5.2</title><style>:root{--bg:#f3f5f4;--surface:#fff;--ink:#18221e;--muted:#748079;--line:#e4e9e5;--green:#176b50;--green2:#e7f3ed;--dark:#101b17;--red:#b42318;--amber:#93620a;--blue:#315b9b;--shadow:0 10px 30px #15251b0b;--radius:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;background:var(--dark);color:#fff;border-radius:15px;display:grid;place-items:center;font-weight:850;letter-spacing:-1px;font-size:18px}.brand h1{font-size:21px;letter-spacing:-.5px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.top-actions,.actions,.inline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:700;font-size:13px;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #15251b12}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.nav{display:flex;gap:6px;padding:7px;background:#e9eeea;border:1px solid #e0e6e1;border-radius:15px;margin-bottom:20px;overflow:auto}.tab{white-space:nowrap;border:0;background:transparent;padding:10px 14px;border-radius:10px;color:#68756d;font-size:13px;font-weight:750}.tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px #13291b10}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}.page-head h2{font-size:21px;letter-spacing:-.5px;margin:0}.page-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.metric{position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;right:-22px;top:-23px;background:var(--green2)}.metric .label{font-size:12px;color:var(--muted);font-weight:700}.metric strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:7px;position:relative;z-index:1}.metric .hint{font-size:11px;color:var(--muted);margin-top:3px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-title h3{font-size:15px;margin:0}.muted{color:var(--muted)}.small-text{font-size:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}.field label{font-size:11px;font-weight:800;color:#56635b;letter-spacing:.02em}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dce3dd;background:#fff;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6ba58b;box-shadow:0 0 0 3px #176b5015}.field textarea{min-height:82px;resize:vertical}.field .help{font-size:10px;color:var(--muted)}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>.field{flex:1;min-width:130px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;font-size:12px;vertical-align:middle}th{background:#f7f9f7;color:#647068;font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}tr:last-child td{border-bottom:0}.right{text-align:right}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}.status{display:inline-flex;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:850;background:#eef2ef;color:#526158}.status-pendiente{background:#fff4d8;color:#805600}.status-confirmado{background:#e5f5eb;color:#17643b}.status-terminado{background:#e8efff;color:#294d91}.status-cancelado{background:#fde9e8;color:#9c2922}.notice{background:#fff8e8;border:1px solid #f0dfb9;border-radius:12px;padding:12px;color:#765516;font-size:12px}.success-note{background:#edf7f1;border:1px solid #d8ebdf;border-radius:12px;padding:12px;color:#286044;font-size:12px}.total-panel{background:var(--dark);color:#fff;border-radius:16px;padding:17px}.total-panel .muted{color:#b9c9bf}.total-panel .big{font-size:28px;font-weight:850;letter-spacing:-1px}.total-panel .split{display:flex;justify-content:space-between;gap:12px;margin:8px 0;font-size:13px}.total-panel hr{border:0;border-top:1px solid #435148;margin:13px 0}.split{display:flex;justify-content:space-between;gap:12px;align-items:center}.list-row{padding:11px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border-bottom:0}.package-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.package-card h4{margin:0 0 4px}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:var(--green2);color:var(--green);font-size:10px;font-weight:800}.modal{display:none;position:fixed;inset:0;background:#07110dcc;z-index:30;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{width:min(720px,100%);max-height:90dvh;overflow:auto;background:#fff;border-radius:18px;padding:21px;box-shadow:0 20px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0;font-size:18px}.close{border:0;background:#f0f3f1;border-radius:9px;padding:7px 10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#18221e;color:#fff;padding:12px 17px;border-radius:12px;z-index:60;display:none;box-shadow:0 8px 25px #0003;font-size:13px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}.hidden{display:none!important}.item-line{display:grid;grid-template-columns:minmax(0,1fr) 100px 80px;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid var(--line)}.item-line .field{margin:0}.item-line button{margin-bottom:1px}.payment-row{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:11px;margin:7px 0}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kpis>div{background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:11px}.kpis strong{display:block;font-size:16px}.kpis span{font-size:10px;color:var(--muted)}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:15px}.two{gap:11px}}@media(max-width:600px){.app{padding:12px;padding-bottom:30px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.brand h1{font-size:19px}.nav{margin-left:-2px;margin-right:-2px}.tab{padding:10px 12px}.grid{gap:8px}.card{padding:14px;border-radius:15px}.metric strong{font-size:22px}.two,.three{grid-template-columns:1fr}.page-head{align-items:flex-start}.page-head h2{font-size:19px}.page-head .btn{white-space:nowrap}.row>.field{min-width:100%}.item-line{grid-template-columns:minmax(0,1fr) 76px 64px}.item-line .btn{padding:8px 5px}.kpis{grid-template-columns:1fr 1fr}.modal{padding:8px}.modal-box{padding:16px;border-radius:16px;max-height:94dvh}}@media print{body{background:#fff}.app,.modal,.toast{display:none!important}#printArea{display:block!important;padding:24px;color:#111;font:13px Arial;max-width:850px;margin:auto}#printArea h1{font-size:24px}#printArea table{min-width:0;width:100%}#printArea th,#printArea td{border-bottom:1px solid #ddd;padding:8px;text-align:left}#printArea th{background:#f1f1f1!important}#printArea .print-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #222;padding-bottom:14px}#printArea .print-meta{background:#f6f6f6;padding:12px;border-radius:8px;margin:14px 0}#printArea .print-total{width:300px;margin:16px 0 0 auto;border-top:2px solid #222;padding-top:10px}#printArea .print-total p{display:flex;justify-content:space-between;margin:6px 0}}#printArea{display:none}
+/* Mejoras 3.1: accesibilidad, lectura y uso móvil */
+:root{scroll-behavior:smooth}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #176b5055;outline-offset:2px}.nav{scrollbar-width:thin;scrollbar-color:#b8c7bd transparent}.tab{min-height:42px}.btn{min-height:40px}.btn.small{min-height:34px}.card{transition:box-shadow .18s ease,border-color .18s ease}.field input,.field select,.field textarea{min-height:44px}.notice strong{color:#624400}.attention-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.attention-item{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}.attention-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#f3f5f4;display:grid;place-items:center;font-size:17px}.attention-item strong{display:block;font-size:14px}.attention-item span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.attention-item.warning{border-color:#f0dfb9;background:#fffcf4}.attention-item.warning .attention-icon{background:#fff1cb}.attention-item.good{border-color:#d8ebdf;background:#f7fcf8}.attention-item.good .attention-icon{background:#e4f3e9}.dashboard-alerts{margin-top:14px}.dashboard-alerts h3{font-size:15px;margin:0 0 10px}.alert-list{display:grid;gap:7px}.alert-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.alert-line:last-child{border-bottom:0}.alert-line b{font-size:12px}.status.status-vencido{background:#fde9e8;color:#9c2922}.offline-indicator{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:30px;background:#fff}.offline-indicator:before{content:"";width:7px;height:7px;border-radius:50%;background:#1b8a55}.offline-indicator.offline:before{background:#c27a17}
+@media(max-width:600px){.nav{position:sticky;top:0;z-index:15;border-radius:0 0 13px 13px;margin-top:-4px;background:#e9eeeaee;backdrop-filter:blur(12px)}.attention-grid{grid-template-columns:1fr}.top-actions .btn{min-height:43px}.table-wrap{border-radius:10px}th,td{padding:10px}.page-head{gap:8px}.page-head .btn{font-size:12px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-day-head{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:7px 2px}.calendar-cell{min-height:82px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;min-width:0}.calendar-cell.outside{opacity:.4;background:#f8faf8}.calendar-cell.today{border:2px solid var(--green)}.calendar-date{font-size:11px;font-weight:800}.calendar-event{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;border-radius:6px;padding:3px 4px;margin-top:4px;text-align:left;background:#e7f3ed;color:#176b50;font-size:9px;font-weight:800}.calendar-event.pending{background:#fff3d6;color:#805600}.calendar-event.cancelled{background:#fde9e8;color:#9c2922}.client-row{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.client-row:last-child{border-bottom:0}.client-select{border:0;background:none;padding:0;text-align:left;color:var(--ink);font-weight:800}.client-select:hover{color:var(--green)}.client-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}@media(max-width:600px){.calendar-cell{min-height:62px;padding:4px 3px}.calendar-event{font-size:8px;padding:2px}.calendar-date{font-size:10px}.calendar-grid{gap:3px}}
+
+/* CotizaFácil 5.2 · módulos operativos y diseño táctil */
+:root{--purple:#6451a5}
+.nav{flex-wrap:nowrap}
+@media(max-width:760px){.nav{overflow-x:auto;position:sticky;top:0;z-index:15}.nav .tab{flex:0 0 auto}.table-wrap table{min-width:680px}}
+.btn,.tab{touch-action:manipulation}
+.btn:active{transform:scale(.98)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.module-note{padding:12px;border:1px solid #dce8df;background:#f5faf6;border-radius:12px;font-size:12px;color:#40574a}
+.tag-cloud{display:flex;gap:6px;flex-wrap:wrap}
+</style></head><body>
+
+<div id="cfAuthGate" style="position:fixed;inset:0;z-index:9999;background:#f3f5f4;display:grid;place-items:center;padding:18px">
+  <div style="width:min(440px,100%);background:#fff;border:1px solid #e4e9e5;border-radius:20px;padding:24px;box-shadow:0 18px 60px #15251b18">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <div style="width:46px;height:46px;border-radius:14px;background:#101b17;color:white;display:grid;place-items:center;font-weight:900">CF</div>
+      <div><h1 style="margin:0;font-size:21px">CotizaFácil</h1><div style="font-size:12px;color:#748079">Acceso seguro a tu negocio</div></div>
+    </div>
+    <div id="cfAuthMessage" style="font-size:13px;color:#526158;margin:0 0 14px">Inicia sesión o crea tu cuenta para continuar.</div>
+    <form id="cfAuthForm">
+      <label style="display:block;font-size:11px;font-weight:800;margin:10px 0 5px">CORREO ELECTRÓNICO</label>
+      <input id="cfAuthEmail" type="email" required autocomplete="email" style="width:100%;padding:12px;border:1px solid #dce3dd;border-radius:10px">
+      <label style="display:block;font-size:11px;font-weight:800;margin:12px 0 5px">CONTRASEÑA</label>
+      <input id="cfAuthPassword" type="password" required minlength="8" autocomplete="current-password" style="width:100%;padding:12px;border:1px solid #dce3dd;border-radius:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <button id="cfSignIn" type="submit" style="flex:1;border:0;background:#176b50;color:white;padding:12px;border-radius:10px;font-weight:800">Iniciar sesión</button>
+        <button id="cfSignUp" type="button" style="flex:1;border:1px solid #dce3dd;background:white;padding:12px;border-radius:10px;font-weight:800">Crear cuenta</button>
+      </div>
+      <button id="cfResetPassword" type="button" style="margin-top:12px;border:0;background:transparent;color:#176b50;font-weight:700;padding:5px 0">Olvidé mi contraseña</button>
+    </form>
+    <div id="cfAuthError" role="alert" style="color:#b42318;font-size:12px;margin-top:12px"></div>
+    <div style="font-size:11px;color:#748079;margin-top:16px;line-height:1.5">Tus datos de demostración locales no se subirán automáticamente. Esta primera etapa habilita cuentas y espacios de trabajo; la sincronización de módulos se incorporará después de validar el acceso y las reglas.</div>
+  </div>
+</div>
+<div id="cfAccountBar" style="display:none;position:fixed;right:12px;top:12px;z-index:1000;background:#fff;border:1px solid #e4e9e5;border-radius:12px;padding:7px 10px;box-shadow:0 4px 18px #15251b15;font-size:11px;max-width:calc(100vw - 24px)">
+  <span id="cfAccountEmail" style="margin-right:8px;color:#526158"></span>
+  <button id="cfSignOut" type="button" style="border:0;background:#f3f5f4;border-radius:8px;padding:6px 9px;font-weight:700">Cerrar sesión</button>
+</div>
+<div class="app"><header class="topbar"><div class="brand"><div class="logo">CF</div><div><h1>CotizaFácil</h1><p>Control de costos, eventos, clientes y rentabilidad · Versión 5.2</p></div></div><div class="top-actions"><span class="offline-indicator" id="networkState">Listo</span><button class="btn" id="backupBtn">↓ Respaldo</button><button class="btn" id="restoreBtn">↑ Importar</button><button class="btn primary" id="newQuoteTop">＋ Nueva cotización</button><input id="restoreFile" class="hidden" type="file" accept=".json,application/json"></div></header><nav class="nav"><button class="tab active" data-page="dashboard">Resumen</button><button class="tab" data-page="quotes">Cotizaciones</button><button class="tab" data-page="builder">Cotizar evento</button><button class="tab" data-page="recipes">Recetas</button><button class="tab" data-page="ingredients">Insumos</button><button class="tab" data-page="packages">Paquetes</button><button class="tab" data-page="calendar">Calendario</button><button class="tab" data-page="clients">Clientes</button><button class="tab" data-page="profitability">Rentabilidad</button><button class="tab" data-page="stock">Inventario</button><button class="tab" data-page="expenses">Finanzas</button><button class="tab" data-page="team">Equipo</button><button class="tab" data-page="settings">Ajustes</button></nav><section class="page active" id="dashboard"><div class="page-head"><div><h2>Resumen del negocio</h2><p id="todayLabel"></p></div><button class="btn primary" data-go="builder">＋ Crear cotización</button></div><div class="grid"><div class="card metric"><div class="label">Cotizaciones activas</div><strong id="mQuotes">0</strong><div class="hint">Sin contar canceladas</div></div><div class="card metric"><div class="label">Valor cotizado</div><strong id="mSales">$0</strong><div class="hint">Eventos no cancelados</div></div><div class="card metric"><div class="label">Pagos recibidos</div><strong id="mPaid">$0</strong><div class="hint">Abonos registrados</div></div><div class="card metric"><div class="label">Saldo por cobrar</div><strong id="mDue">$0</strong><div class="hint">Eventos no cancelados</div></div></div><div class="card dashboard-alerts"><h3>Control operativo</h3><div id="operationalAlerts" class="attention-grid"></div><div id="operationalList" class="alert-list"></div></div><div class="two" style="margin-top:14px"><div class="card"><div class="section-title"><h3>Actividad reciente</h3><button class="btn small" data-go="quotes">Ver historial</button></div><div id="recentQuotes"></div></div><div class="card"><div class="section-title"><h3>Próximos eventos</h3><span class="pill">Agenda</span></div><div id="upcomingList"></div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><div class="section-title"><h3>Indicadores</h3></div><div class="kpis"><div><span>Utilidad estimada</span><strong id="mProfit">$0</strong></div><div><span>Eventos este mes</span><strong id="mMonth">0</strong></div><div><span>Recetas registradas</span><strong id="mRecipes">0</strong></div></div></div></div></section><section class="page" id="ingredients"><div class="page-head"><div><h2>Ingredientes e insumos</h2><p>Controla precios de compra y costo por unidad.</p></div><button class="btn primary" id="addIngredient">＋ Agregar</button></div><div class="card"><div class="row"><div class="field"><label>BUSCAR INSUMO</label><input id="ingredientSearch" placeholder="Ej. quesillo, carne, tortilla..."></div><div class="field"><label>UNIDAD</label><select id="ingredientUnitFilter"><option value="">Todas</option><option>kg</option><option>g</option><option>l</option><option>ml</option><option>pieza</option><option>paquete</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Ingrediente</th><th>Compra</th><th>Precio</th><th>Contenido</th><th>Costo base</th><th>Acciones</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></div></section><section class="page" id="recipes"><div class="page-head"><div><h2>Recetario</h2><p>Costos por porción con merma y preparación.</p></div><button class="btn primary" id="addRecipe">＋ Nueva receta</button></div><div class="card"><div id="recipeList"></div></div></section><section class="page" id="quotes"><div class="page-head"><div><h2>Historial de cotizaciones</h2><p>Consulta, imprime, duplica y administra anticipos.</p></div><button class="btn primary" id="newQuote">＋ Nueva</button></div><div class="card"><div class="row"><div class="field"><label>BUSCAR CLIENTE O EVENTO</label><input id="quoteSearch" placeholder="Nombre, teléfono o evento..."></div><div class="field"><label>ESTADO</label><select id="quoteStatus"><option value="">Todos</option><option>Pendiente</option><option>Confirmado</option><option>Terminado</option><option>Cancelado</option></select></div><button class="btn" id="exportQuotes">Exportar CSV</button></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente / evento</th><th>Personas</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="quoteRows"></tbody></table></div></div></section><section class="page" id="builder"><div class="page-head"><div><h2 id="builderTitle">Nueva cotización</h2><p>Completa los datos y revisa el costo antes de guardar.</p></div><span class="pill" id="saveState">Borrador</span></div><div class="two"><div class="card"><div class="section-title"><h3>01 · Datos del evento</h3></div><div class="field"><label>CLIENTE *</label><input id="qClient" placeholder="Nombre o empresa"></div><div class="two"><div class="field"><label>TELÉFONO</label><input id="qPhone" type="tel" placeholder="951 000 0000"></div><div class="field"><label>CORREO</label><input id="qEmail" type="email" placeholder="cliente@correo.com"></div></div><div class="two"><div class="field"><label>TIPO DE EVENTO</label><input id="qEvent" placeholder="Boda, cumpleaños..."></div><div class="field"><label>FECHA</label><input id="qDate" type="date"></div></div><div class="two"><div class="field"><label>HORARIO</label><input id="qTime" placeholder="14:00 a 20:00"></div><div class="field"><label>UBICACIÓN</label><input id="qLocation" placeholder="Domicilio o salón"></div></div><div class="two"><div class="field"><label>NÚMERO DE PERSONAS *</label><input id="qPeople" type="number" min="1" value="30"></div><div class="field"><label>ESTADO</label><select id="qStatus"><option>Pendiente</option><option>Confirmado</option><option>Terminado</option><option>Cancelado</option></select></div></div><div class="field"><label>DETALLES PARA EL CLIENTE</label><textarea id="qNotes" placeholder="Menú, montaje, horarios y condiciones..."></textarea></div><div class="field"><label>NOTAS INTERNAS · NO SE IMPRIMEN</label><textarea id="qInternalNotes" placeholder="Pendientes, negociación, detalles para el equipo..."></textarea></div><hr style="border:0;border-top:1px solid var(--line);margin:17px 0"><div class="section-title"><h3>02 · Menú y preparaciones</h3></div><div class="row"><div class="field"><label>RECETA</label><select id="qRecipe"></select></div><div class="field" style="max-width:125px"><label>PORCIONES / PERSONA</label><input id="qServings" type="number" min=".1" step=".1" value="1"></div><button class="btn primary" id="addRecipeToQuote">Agregar</button></div><div id="quoteItems"></div><div style="background:#f5f8f6;border-radius:12px;padding:12px;margin-top:14px"><b style="font-size:13px">Agregar paquete guardado</b><div class="row" style="margin-top:8px"><div class="field"><label>PAQUETE</label><select id="qPackage"></select></div><button class="btn" id="addPackageToQuote">Agregar paquete</button></div></div></div><div class="card"><div class="section-title"><h3>03 · Gastos adicionales</h3></div><p class="muted small-text">Incluye conceptos que no estén contemplados en las recetas.</p><div class="field"><label>CONCEPTO</label><input id="extraName" placeholder="Meseros, transporte, renta..."></div><div class="two"><div class="field"><label>COSTO ($)</label><input id="extraCost" type="number" min="0" step=".01" placeholder="0"></div><div class="field"><label>APLICACIÓN</label><select id="extraMode"><option value="fixed">Costo fijo</option><option value="perPerson">Por persona</option></select></div></div><button class="btn" id="addExtra">＋ Añadir gasto</button><div id="extraList" style="margin-top:10px"></div><hr style="border:0;border-top:1px solid var(--line);margin:17px 0"><div class="section-title"><h3>04 · Precio y pagos</h3></div><div class="two"><div class="field"><label>MARGEN DE UTILIDAD (%)</label><input id="qMargin" type="number" min="0" max="95" value="30"></div><div class="field"><label>PRECIO BASE ($)</label><input id="qPrice" type="number" min="0" step=".01" placeholder="Automático"></div></div><div class="two"><div class="field"><label>DESCUENTO ($)</label><input id="qDiscount" type="number" min="0" step=".01" value="0"></div><div class="field"><label>ANTICIPO INICIAL ($)</label><input id="qDeposit" type="number" min="0" step=".01" value="0"></div></div><div class="total-panel"><div class="muted small-text">RESUMEN DE COSTOS Y PRECIO</div><div class="split" style="margin-top:10px"><div><div class="muted small-text">Costo estimado</div><div class="big" id="calcCost">$0</div></div><div style="text-align:right"><div class="muted small-text">Precio sugerido</div><div class="big" id="calcSuggested">$0</div></div></div><hr><div class="split"><span>Utilidad estimada</span><b id="calcProfit">$0</b></div><div class="split"><span>Descuento</span><b id="calcDiscount">$0</b></div><div class="split"><span>Total al cliente</span><b id="calcTotal">$0</b></div><div class="split"><span>Saldo pendiente</span><b id="calcBalance">$0</b></div><div class="split"><span>Precio por persona</span><b id="calcPerPerson">$0</b></div></div><p class="muted small-text" style="margin:10px 0">El precio sugerido aplica margen sobre el precio de venta: costo ÷ (1 − margen). Puedes modificar el precio base.</p><div class="actions" style="margin-top:15px"><button class="btn" id="previewQuote">Vista imprimible</button><button class="btn primary" id="saveQuote">Guardar cotización</button><button class="btn" id="cancelBuilder">Cancelar</button></div></div></div></section><section class="page" id="packages"><div class="page-head"><div><h2>Paquetes reutilizables</h2><p>Guarda combinaciones para cotizar más rápido.</p></div><button class="btn primary" id="addPackage">＋ Crear paquete</button></div><div class="card"><div id="packageList"></div></div></section><section class="page" id="settings"><div class="page-head"><div><h2>Configuración</h2><p>Personaliza tus cotizaciones y protege tu información.</p></div></div><div class="two"><div class="card"><div class="section-title"><h3>Datos del negocio</h3></div><div class="field"><label>NOMBRE COMERCIAL</label><input id="bizName" placeholder="Mi negocio"></div><div class="field"><label>TELÉFONO</label><input id="bizPhone" placeholder="951 000 0000"></div><div class="field"><label>DIRECCIÓN</label><input id="bizAddress" placeholder="Ciudad, estado"></div><div class="field"><label>CONDICIONES DE PAGO</label><textarea id="bizTerms" placeholder="Ej. 50% de anticipo para reservar la fecha."></textarea></div><button class="btn primary" id="saveSettings">Guardar datos</button></div><div class="card"><div class="section-title"><h3>Datos y privacidad</h3><span class="pill">Nube + respaldo local</span></div><p class="muted small-text">La información se sincroniza con Firestore en el espacio de trabajo de tu cuenta. Se conserva también un respaldo local en este dispositivo.</p><div class="notice">Descarga respaldos frecuentes. Antes de reemplazar esta versión, guarda un respaldo JSON. Para cambiar de dispositivo, importa ese respaldo en el nuevo navegador.</div><div class="actions" style="margin-top:14px"><button class="btn" id="backupBtn2">↓ Descargar respaldo</button><button class="btn" id="resetDemo">Restaurar datos de demostración</button></div><p class="muted small-text" id="storageStatus" style="margin-top:12px"></p></div></div></section>
+<section class="page" id="calendar"><div class="page-head"><div><h2>Calendario de eventos</h2><p>Consulta eventos por mes y revisa fechas ocupadas.</p></div><div class="inline-actions"><button class="btn" id="enableReminders">Activar recordatorios</button><button class="btn primary" id="calendarNew">＋ Nueva cotización</button></div></div><div class="card"><div class="split" style="margin-bottom:14px"><button class="btn" id="calPrev">← Anterior</button><h3 id="calMonthLabel" style="margin:0;text-align:center"></h3><button class="btn" id="calNext">Siguiente →</button></div><div id="calendarGrid" class="calendar-grid"></div><div class="small-text muted" style="margin-top:12px">Selecciona un evento para abrir su cotización. Las fechas se toman de las cotizaciones guardadas.</div></div><div class="card" style="margin-top:14px"><div class="section-title"><h3>Eventos del mes</h3><span class="pill" id="calCount">0 eventos</span></div><div id="calendarEvents"></div></div></section>
+<section class="page" id="clients"><div class="page-head"><div><h2>Directorio de clientes</h2><p>Concentra contactos e historial a partir de tus cotizaciones.</p></div></div><div class="card"><div class="field"><label>BUSCAR CLIENTE</label><input id="clientSearch" placeholder="Nombre, teléfono o correo..."></div><div id="clientList"></div></div><div class="card" style="margin-top:14px"><div class="section-title"><h3>Ficha del cliente</h3></div><div id="clientDetail" class="empty">Selecciona un cliente para ver su historial.</div></div></section>
+<section class="page" id="profitability"><div class="page-head"><div><h2>Rentabilidad</h2><p>Analiza costos, ventas y utilidad estimada de tus eventos.</p></div><button class="btn" id="profitExport">Exportar CSV</button></div><div class="grid"><div class="card metric"><div class="label">Ventas no canceladas</div><strong id="pSales">$0</strong><div class="hint">Total de cotizaciones</div></div><div class="card metric"><div class="label">Costo estimado</div><strong id="pCost">$0</strong><div class="hint">Costo guardado por evento</div></div><div class="card metric"><div class="label">Utilidad estimada</div><strong id="pProfit">$0</strong><div class="hint">Venta menos costo</div></div><div class="card metric"><div class="label">Margen promedio</div><strong id="pMargin">0%</strong><div class="hint">Utilidad / venta</div></div></div><div class="card" style="margin-top:14px"><div class="section-title"><h3>Resultado por evento</h3><select id="profitFilter" style="max-width:190px"><option value="all">Todos los periodos</option><option value="month">Mes actual</option><option value="year">Año actual</option></select></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente / evento</th><th>Venta</th><th>Costo</th><th>Utilidad</th><th>Margen</th></tr></thead><tbody id="profitRows"></tbody></table></div><p class="muted small-text" style="margin-top:10px">La utilidad es una estimación basada en los costos guardados en cada cotización. No equivale a utilidad contable: no incluye gastos generales no registrados.</p></div></section>
+
+<section class="page" id="stock">
+ <div class="page-head"><div><h2>Inventario y compras</h2><p>Existencias, mínimos, proveedores y movimientos.</p></div><button class="btn primary" id="stockAdd">＋ Registrar movimiento</button></div>
+ <div class="grid"><div class="card metric"><div class="label">Insumos registrados</div><strong id="stockCount">0</strong><div class="hint">Catálogo de inventario</div></div><div class="card metric"><div class="label">Valor estimado</div><strong id="stockValue">$0</strong><div class="hint">Existencia × costo unitario</div></div><div class="card metric"><div class="label">Alertas de mínimo</div><strong id="stockLow">0</strong><div class="hint">Requieren reposición</div></div><div class="card metric"><div class="label">Proveedores</div><strong id="supplierCount">0</strong><div class="hint">Contactos de compra</div></div></div>
+ <div class="two" style="margin-top:14px"><div class="card"><div class="section-title"><h3>Existencias</h3><button class="btn small" id="stockNewItem">＋ Insumo</button></div><div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Existencia</th><th>Mínimo</th><th>Costo unitario</th><th>Valor</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div></div><div class="card"><div class="section-title"><h3>Proveedores</h3><button class="btn small" id="supplierAdd">＋ Proveedor</button></div><div id="supplierRows"></div></div></div>
+ <div class="card" style="margin-top:14px"><div class="section-title"><h3>Movimientos recientes</h3><span class="pill">Kardex</span></div><div id="stockMoves"></div></div>
+</section>
+<section class="page" id="expenses">
+ <div class="page-head"><div><h2>Finanzas del negocio</h2><p>Registra ingresos y egresos para calcular utilidad más real.</p></div><button class="btn primary" id="expenseAdd">＋ Registrar egreso</button></div>
+ <div class="grid"><div class="card metric"><div class="label">Ingresos registrados</div><strong id="finIncome">$0</strong><div class="hint">Pagos de cotizaciones</div></div><div class="card metric"><div class="label">Egresos registrados</div><strong id="finExpense">$0</strong><div class="hint">Gastos operativos y compras</div></div><div class="card metric"><div class="label">Flujo neto</div><strong id="finNet">$0</strong><div class="hint">Ingresos menos egresos</div></div><div class="card metric"><div class="label">Cotizaciones por cobrar</div><strong id="finDue">$0</strong><div class="hint">Saldo pendiente</div></div></div>
+ <div class="card" style="margin-top:14px"><div class="section-title"><h3>Egresos y costos reales</h3><button class="btn small" id="expenseExport">Exportar CSV</button></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Proveedor</th><th>Evento</th><th>Importe</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+ <div class="module-note" style="margin-top:12px">Los ingresos se toman de los pagos registrados en las cotizaciones. Los egresos que registres aquí se descuentan del flujo neto. La utilidad por evento requiere asignar cada gasto al evento correspondiente.</div>
+</section>
+<section class="page" id="team">
+ <div class="page-head"><div><h2>Negocio, equipo y permisos</h2><p>Preparación para espacios independientes y usuarios secundarios.</p></div></div>
+ <div class="two"><div class="card"><h3>Espacio de trabajo</h3><div class="field"><label>NOMBRE DEL NEGOCIO</label><input id="workspaceName" placeholder="Nombre del restaurante o cocina"></div><div class="field"><label>TIPO DE NEGOCIO</label><select id="workspaceType"><option>Restaurante</option><option>Cocina por encargo</option><option>Catering / banquetes</option><option>Repostería</option><option>Otro</option></select></div><div class="module-note">Cada negocio tendrá un identificador independiente. La separación y sincronización real se activarán al conectar Firebase.</div><button class="btn primary" id="workspaceSave" style="margin-top:12px">Guardar espacio</button></div>
+ <div class="card"><h3>Usuarios secundarios</h3><p class="muted small-text">Define los accesos que necesitará cada colaborador. Las invitaciones reales se habilitarán con Firebase Authentication.</p><div class="field"><label>NOMBRE DEL COLABORADOR</label><input id="teamName" placeholder="Nombre"></div><div class="field"><label>CORREO</label><input id="teamEmail" type="email" placeholder="correo@ejemplo.com"></div><div class="field"><label>PERFIL INICIAL</label><select id="teamRole"><option value="quotes">Cotizaciones</option><option value="inventory">Inventario</option><option value="finance">Finanzas</option><option value="calendar">Agenda</option><option value="viewer">Solo lectura</option><option value="custom">Personalizado</option></select></div><div class="tag-cloud"><label><input type="checkbox" class="teamPerm" value="quotes" checked> Cotizaciones</label><label><input type="checkbox" class="teamPerm" value="clients"> Clientes</label><label><input type="checkbox" class="teamPerm" value="finance"> Finanzas</label><label><input type="checkbox" class="teamPerm" value="inventory"> Inventario</label><label><input type="checkbox" class="teamPerm" value="calendar"> Agenda</label><label><input type="checkbox" class="teamPerm" value="settings"> Configuración</label></div><button class="btn primary" id="teamAdd" style="margin-top:12px">Guardar colaborador</button><div id="teamRows" style="margin-top:12px"></div></div></div>
+ <div class="notice" style="margin-top:14px"><b>Importante:</b> en esta etapa los colaboradores son una configuración local de referencia. No tienen acceso remoto ni pueden iniciar sesión hasta completar la conexión de Firebase y las reglas de seguridad.</div>
+</section>
+<div class="footer">CotizaFácil 5.0 · Verifica precios, cantidades, disponibilidad y condiciones antes de enviar cada cotización.</div></div><div id="printArea"></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Detalle</h3><button class="close" id="closeModal">Cerrar ✕</button></div><div id="modalContent"></div></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(n)||0),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),dateLocal=d=>{d=d instanceof Date?d:new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},today=()=>dateLocal(new Date()),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const demo={ingredients:[{id:'i1',name:'Tortilla para tlayuda',unit:'pieza',price:12,content:1,base:'pieza'},{id:'i2',name:'Quesillo',unit:'kg',price:180,content:1000,base:'g'},{id:'i3',name:'Tasajo',unit:'kg',price:240,content:1000,base:'g'},{id:'i4',name:'Frijol molido',unit:'kg',price:55,content:1000,base:'g'},{id:'i5',name:'Jitomate',unit:'kg',price:32,content:1000,base:'g'},{id:'i6',name:'Cebolla',unit:'kg',price:28,content:1000,base:'g'},{id:'i7',name:'Aceite',unit:'l',price:48,content:1000,base:'ml'},{id:'i8',name:'Pollo',unit:'kg',price:115,content:1000,base:'g'},{id:'i9',name:'Arroz',unit:'kg',price:38,content:1000,base:'g'},{id:'i10',name:'Chile guajillo',unit:'kg',price:150,content:1000,base:'g'}],recipes:[{id:'r1',name:'Tlayuda sencilla',yield:1,servings:1,items:[{ingredientId:'i1',qty:1},{ingredientId:'i2',qty:60},{ingredientId:'i4',qty:80},{ingredientId:'i5',qty:40},{ingredientId:'i6',qty:15}]},{id:'r2',name:'Arroz rojo',yield:10,servings:1,items:[{ingredientId:'i9',qty:600},{ingredientId:'i5',qty:250},{ingredientId:'i6',qty:50},{ingredientId:'i7',qty:60}]},{id:'r3',name:'Pollo en adobo',yield:10,servings:1,items:[{ingredientId:'i8',qty:1800},{ingredientId:'i10',qty:80},{ingredientId:'i5',qty:200},{ingredientId:'i6',qty:100},{ingredientId:'i7',qty:40}]}],quotes:[],packages:[],settings:{name:'Mi negocio',phone:'',address:'',terms:'50% de anticipo para reservar la fecha. El saldo deberá liquidarse antes o al finalizar el evento.'}};
+let db,editingQuote=null,items=[],extras=[],priceTouched=false;
+function loadDB(){try{db=JSON.parse(localStorage.getItem('cotizafacil_db'))||JSON.parse(JSON.stringify(demo))}catch(e){db=JSON.parse(JSON.stringify(demo))}db.ingredients??=[];db.recipes??=[];db.quotes??=[];db.packages??=[];db.settings??=demo.settings;db.meta??={};db.meta.version='4.0.0';db.quotes.forEach(q=>{q.payments=Array.isArray(q.payments)?q.payments:((Number(q.deposit)||0)>0?[{id:uid(),date:q.created?dateLocal(new Date(q.created)):today(),amount:Number(q.deposit)||0,method:'No especificado',note:'Anticipo migrado'}]:[]);q.deposit=sumPayments(q);q.discount=Number(q.discount)||0;q.basePrice=Number(q.basePrice??(Number(q.total)||0)+q.discount);q.balance=Math.max(0,(Number(q.total)||0)-q.deposit);q.extras??=[];q.itemsSnapshot??=(q.items||[]).map(x=>{let r=db.recipes.find(z=>z.id===x.recipeId);let cost=r?recipeCost(r):0;return {recipeId:x.recipeId,name:r?.name||'Platillo',servings:Number(x.servings)||1,unitCost:cost,subtotal:cost*(Number(x.servings)||1)*(Number(q.people)||0)}})});saveDB()}
+function saveDB(){try{let extra={};try{extra=JSON.parse(localStorage.getItem('cotizafacil_db')||'{}')}catch(e){};localStorage.setItem('cotizafacil_db',JSON.stringify({...db,inventory:extra.inventory||[],suppliers:extra.suppliers||[],stockMoves:extra.stockMoves||[],expenses:extra.expenses||[],team:extra.team||[],workspace:extra.workspace||{id:'ws_'+uid(),name:db.settings?.name||'Mi negocio',type:'Restaurante',schemaVersion:1}}));$('storageStatus')&&($('storageStatus').textContent='Guardado local · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}));$('saveState')&&($('saveState').textContent='Cambios guardados');window.dispatchEvent(new CustomEvent('cotizafacil:data-changed'));return true}catch(e){toast('No se pudo guardar. Descarga un respaldo y libera espacio.');return false}}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2600)}
+function sumPayments(q){return (q.payments||[]).reduce((a,p)=>a+(Number(p.amount)||0),0)}
+function unitBase(i){return i.base||({kg:'g',l:'ml',pieza:'pieza',paquete:'pieza'}[i.unit]||i.unit)}function unitCost(i){return (Number(i.price)||0)/(Number(i.content)||1)}function ingredientCost(id,qty){let i=db.ingredients.find(x=>x.id===id);return i?unitCost(i)*(Number(qty)||0):0}function recipeRaw(r){return (r.items||[]).reduce((s,x)=>s+ingredientCost(x.ingredientId,x.qty),0)}function recipeCost(r){let raw=recipeRaw(r),waste=Math.max(0,Number(r.wastePct)||0)/100,prep=Math.max(0,Number(r.prepCost)||0);return (raw*(1+waste)+prep)/(Number(r.yield)||1)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='dashboard')renderDashboard();if(p==='ingredients')renderIngredients();if(p==='recipes')renderRecipes();if(p==='quotes')renderQuotes();if(p==='builder')renderBuilder();if(p==='packages')renderPackages()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+function renderDashboard(){
+ const all=db.quotes||[],isCancelled=q=>String(q.status||'').toLowerCase().startsWith('cancel'),isFinished=q=>String(q.status||'').toLowerCase().startsWith('termin'),active=all.filter(q=>!isCancelled(q)),month=today().slice(0,7),todayISO=today();
+ const upcoming=active.filter(q=>q.date&&q.date>=todayISO&&!isFinished(q)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+ $('todayLabel').textContent=new Date().toLocaleDateString('es-MX',{dateStyle:'full'});
+ $('mQuotes').textContent=active.length;$('mSales').textContent=money(active.reduce((s,q)=>s+(Number(q.total)||0),0));$('mPaid').textContent=money(active.reduce((s,q)=>s+sumPayments(q),0));$('mDue').textContent=money(active.reduce((s,q)=>s+Math.max(0,(Number(q.total)||0)-sumPayments(q)),0));$('mProfit').textContent=money(active.reduce((s,q)=>s+(Number(q.profit)||0),0));$('mMonth').textContent=active.filter(q=>(q.date||'').startsWith(month)).length;$('mRecipes').textContent=db.recipes.length;
+ let recent=[...all].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5);$('recentQuotes').innerHTML=recent.length?recent.map(q=>`<div class="split list-row"><div><b>${esc(q.client)}</b><div class="muted small-text">${esc(q.event||'Evento')} · ${q.people||0} personas · ${esc(q.date||'Sin fecha')}</div></div><div style="text-align:right"><b>${money(q.total)}</b><div><span class="status status-${statusSlug(q.status)}">${esc(q.status||'Pendiente')}</span></div></div></div>`).join(''):'<div class="empty">Todavía no hay cotizaciones. Crea la primera para comenzar.</div>';
+ $('upcomingList').innerHTML=upcoming.length?upcoming.map(q=>`<div class="split list-row"><div><b>${esc(q.client)}</b><div class="muted small-text">${esc(q.event||'Evento')} · ${q.people} personas</div></div><div style="text-align:right"><b>${esc(q.date)}</b><div class="muted small-text">Saldo ${money(Math.max(0,q.total-sumPayments(q)))}</div></div></div>`).join(''):'<div class="empty">No hay eventos próximos registrados.</div>';
+ const overdue=active.filter(q=>q.date&&q.date<todayISO&&!isFinished(q)&&Math.max(0,(Number(q.total)||0)-sumPayments(q))>0).sort((a,b)=>a.date.localeCompare(b.date));
+ const next7=active.filter(q=>q.date&&q.date>=todayISO&&q.date<=dateLocal(new Date(Date.now()+7*86400000))&&!isFinished(q));
+ const missing=db.recipes.filter(r=>(r.items||[]).some(x=>!db.ingredients.some(i=>i.id===x.ingredientId)));
+ const noItems=db.recipes.filter(r=>!(r.items||[]).length);
+ $('operationalAlerts').innerHTML=`<div class="attention-item ${overdue.length?'warning':'good'}"><div class="attention-icon">${overdue.length?'⚠️':'✓'}</div><div><strong>${overdue.length} saldo(s) vencido(s)</strong><span>${overdue.length?'Eventos pasados con saldo pendiente':'No hay saldos vencidos registrados'}</span></div></div><div class="attention-item ${next7.length?'warning':'good'}"><div class="attention-icon">📅</div><div><strong>${next7.length} evento(s) en 7 días</strong><span>Revisa menú, personal y anticipos</span></div></div><div class="attention-item ${missing.length||noItems.length?'warning':'good'}"><div class="attention-icon">🧾</div><div><strong>${missing.length+noItems.length} receta(s) por revisar</strong><span>${missing.length} con insumos faltantes · ${noItems.length} sin ingredientes</span></div></div><div class="attention-item good"><div class="attention-icon">💾</div><div><strong>Respaldo local</strong><span>Datos sincronizados con Firestore y respaldo local</span></div></div>`;
+ const alertRows=overdue.slice(0,5).map(q=>`<div class="alert-line"><div><b>${esc(q.client)}</b><div class="muted">Fecha ${esc(q.date)} · ${esc(q.event||'Evento')}</div></div><div style="text-align:right"><b>${money(Math.max(0,q.total-sumPayments(q)))}</b><div><span class="status status-vencido">Saldo vencido</span></div></div></div>`);
+ $('operationalList').innerHTML=alertRows.length?'<div class="small-text muted" style="font-weight:800;margin:5px 0">PENDIENTES QUE REQUIEREN ATENCIÓN</div>'+alertRows.join(''):'<div class="muted small-text">Sin pendientes financieros vencidos. Mantén actualizados los estados y fechas de tus eventos.</div>';
+}
+
+function statusSlug(s){return String(s||'pendiente').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function renderIngredients(){let term=$('ingredientSearch').value.toLowerCase(),unit=$('ingredientUnitFilter').value,list=db.ingredients.filter(i=>String(i.name).toLowerCase().includes(term)&&(!unit||i.unit===unit));$('ingredientRows').innerHTML=list.length?list.map(i=>`<tr><td><b>${esc(i.name)}</b><div class="muted">${esc(i.category||'')}${i.supplier?' · '+esc(i.supplier):''}</div></td><td>${esc(i.unit)} → ${esc(unitBase(i))}</td><td>${money(i.price)}</td><td>${i.content} ${esc(unitBase(i))}</td><td><b>${money(unitCost(i))}</b> / ${esc(unitBase(i))}</td><td><button class="btn small" onclick="editIngredient('${i.id}')">Editar</button><button class="btn small danger" onclick="deleteIngredient('${i.id}')">Borrar</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No hay ingredientes que coincidan.</td></tr>'}
+$('ingredientSearch').oninput=renderIngredients;$('ingredientUnitFilter').onchange=renderIngredients;
+function editIngredient(id){let i=db.ingredients.find(x=>x.id===id)||{id:'',name:'',unit:'kg',price:0,content:1000,base:'g',category:'',supplier:''};modal(id?'Editar ingrediente':'Nuevo ingrediente',`<div class="field"><label>NOMBRE</label><input id="miName" value="${esc(i.name)}"></div><div class="two"><div class="field"><label>CATEGORÍA</label><input id="miCategory" value="${esc(i.category||'')}" placeholder="Carnes, abarrotes..."></div><div class="field"><label>PROVEEDOR</label><input id="miSupplier" value="${esc(i.supplier||'')}"></div></div><div class="two"><div class="field"><label>UNIDAD DE COMPRA</label><select id="miUnit">${['kg','g','l','ml','pieza','paquete'].map(u=>`<option ${i.unit===u?'selected':''}>${u}</option>`).join('')}</select></div><div class="field"><label>PRECIO DE COMPRA ($)</label><input id="miPrice" type="number" min="0" step=".01" value="${i.price}"></div></div><div class="two"><div class="field"><label>CONTENIDO EN UNIDAD BASE</label><input id="miContent" type="number" min=".001" step=".001" value="${i.content}"></div><div class="field"><label>UNIDAD BASE</label><select id="miBase">${['g','ml','pieza'].map(u=>`<option ${unitBase(i)===u?'selected':''}>${u}</option>`).join('')}</select></div></div><div class="notice">Ejemplo: 1 kg de quesillo por $180 = 1,000 g. El costo por gramo será $0.18.</div><button class="btn primary" id="saveIng" style="margin-top:14px">Guardar ingrediente</button>`);$('saveIng').onclick=()=>{let name=$('miName').value.trim(),price=Number($('miPrice').value),content=Number($('miContent').value);if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(content)||content<=0){toast('Revisa nombre, precio y contenido');return}let obj={...i,id:i.id||uid(),name,unit:$('miUnit').value,price,content,base:$('miBase').value,category:$('miCategory').value.trim(),supplier:$('miSupplier').value.trim(),updatedAt:today()};let ix=db.ingredients.findIndex(x=>x.id===obj.id);if(ix>=0)db.ingredients[ix]=obj;else db.ingredients.push(obj);saveDB();closeModal();renderIngredients();renderRecipes();toast('Ingrediente guardado')}}
+function deleteIngredient(id){if(!confirm('¿Eliminar este ingrediente? Las recetas que lo utilizan quedarán marcadas con costo incompleto.'))return;db.ingredients=db.ingredients.filter(x=>x.id!==id);saveDB();renderIngredients();renderRecipes()}
+function renderRecipes(){$('recipeList').innerHTML=db.recipes.length?`<div class="table-wrap"><table><thead><tr><th>Receta</th><th>Rendimiento</th><th>Ingredientes</th><th>Merma</th><th>Preparación</th><th>Costo / porción</th><th>Acciones</th></tr></thead><tbody>${db.recipes.map(r=>{let missing=(r.items||[]).filter(x=>!db.ingredients.some(i=>i.id===x.ingredientId)).length;return `<tr><td><b>${esc(r.name)}</b>${missing?'<div class="danger-text">Insumo faltante</div>':''}</td><td>${r.yield}</td><td>${(r.items||[]).length}</td><td>${Number(r.wastePct)||0}%</td><td>${money(r.prepCost||0)}</td><td><b>${money(recipeCost(r))}</b></td><td><button class="btn small" onclick="editRecipe('${r.id}')">Editar</button><button class="btn small danger" onclick="deleteRecipe('${r.id}')">Borrar</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Aún no hay recetas. Agrega una para comenzar a calcular costos.</div>'}
+function recipeLine(x,n){return `<div class="item-line recipe-line"><div class="field"><label>INGREDIENTE</label><select>${db.ingredients.map(i=>`<option value="${i.id}" ${i.id===x.ingredientId?'selected':''}>${esc(i.name)} · ${esc(unitBase(i))}</option>`).join('')}</select></div><div class="field"><label>CANTIDAD</label><input type="number" min=".001" step=".001" value="${x.qty||''}"></div><button class="btn small danger" type="button" onclick="this.parentElement.remove()">Quitar</button></div>`}
+function editRecipe(id){let r=db.recipes.find(x=>x.id===id)||{id:'',name:'',yield:10,items:[],prepCost:0,wastePct:0};let lines=(r.items||[]).map(recipeLine).join('');modal(id?'Editar receta':'Nueva receta',`<div class="field"><label>NOMBRE DE LA RECETA *</label><input id="mrName" value="${esc(r.name)}"></div><div class="three"><div class="field"><label>RENDIMIENTO</label><input id="mrYield" type="number" min=".01" step=".01" value="${r.yield}"></div><div class="field"><label>MERMA (%)</label><input id="mrWaste" type="number" min="0" max="100" step=".1" value="${r.wastePct||0}"></div><div class="field"><label>OTROS COSTOS ($)</label><input id="mrPrep" type="number" min="0" step=".01" value="${r.prepCost||0}"></div></div><h4>Ingredientes</h4><div id="recipeLines">${lines}</div><button class="btn" id="addRecipeLine">＋ Añadir ingrediente</button><p class="muted small-text">Las cantidades se capturan en la unidad base del ingrediente. Merma y otros costos se aplican a la receta completa antes de dividir entre el rendimiento.</p><button class="btn primary" id="saveRecipe" style="margin-top:12px">Guardar receta</button>`);$('addRecipeLine').onclick=()=>{if(!db.ingredients.length){toast('Primero registra un ingrediente');return}$('recipeLines').insertAdjacentHTML('beforeend',recipeLine({ingredientId:db.ingredients[0].id,qty:0}))};$('saveRecipe').onclick=()=>{let name=$('mrName').value.trim(),yieldN=Number($('mrYield').value),prep=Number($('mrPrep').value)||0,waste=Number($('mrWaste').value)||0,its=[...document.querySelectorAll('.recipe-line')].map(el=>({ingredientId:el.querySelector('select').value,qty:Number(el.querySelector('input').value)})).filter(x=>x.ingredientId&&x.qty>0);if(!name||!Number.isFinite(yieldN)||yieldN<=0||prep<0||waste<0||waste>100||!its.length){toast('Revisa nombre, rendimiento, merma e ingredientes');return}if(its.some(x=>!db.ingredients.some(i=>i.id===x.ingredientId))){toast('Hay ingredientes faltantes');return}let obj={...r,id:r.id||uid(),name,yield:yieldN,prepCost:prep,wastePct:waste,items:its};let ix=db.recipes.findIndex(x=>x.id===obj.id);if(ix>=0)db.recipes[ix]=obj;else db.recipes.push(obj);saveDB();closeModal();renderRecipes();toast('Receta guardada')}}
+function deleteRecipe(id){if(!confirm('¿Eliminar esta receta? Las cotizaciones guardadas conservarán su descripción y costo histórico.'))return;db.recipes=db.recipes.filter(x=>x.id!==id);saveDB();renderRecipes();renderPackages()}
+function packageLine(x){return `<div class="item-line package-line"><div class="field"><label>RECETA</label><select>${db.recipes.map(r=>`<option value="${r.id}" ${r.id===x.recipeId?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div><div class="field"><label>PORCIONES / PERSONA</label><input type="number" min=".1" step=".1" value="${x.servings||1}"></div><button class="btn small danger" type="button" onclick="this.parentElement.remove()">Quitar</button></div>`}
+function editPackage(id){let p=db.packages.find(x=>x.id===id)||{id:'',name:'',description:'',items:[]};modal(id?'Editar paquete':'Crear paquete',`<div class="field"><label>NOMBRE DEL PAQUETE</label><input id="mpName" value="${esc(p.name)}" placeholder="Ej. Menú tradicional"></div><div class="field"><label>DESCRIPCIÓN</label><textarea id="mpDesc">${esc(p.description||'')}</textarea></div><div id="packageLines">${(p.items||[]).map(packageLine).join('')}</div><button class="btn" id="addPackageLine">＋ Añadir receta</button><button class="btn primary" id="savePackage" style="margin-top:12px">Guardar paquete</button>`);$('addPackageLine').onclick=()=>{if(!db.recipes.length){toast('Primero crea una receta');return}$('packageLines').insertAdjacentHTML('beforeend',packageLine({recipeId:db.recipes[0].id,servings:1}))};$('savePackage').onclick=()=>{let name=$('mpName').value.trim(),its=[...document.querySelectorAll('.package-line')].map(el=>({recipeId:el.querySelector('select').value,servings:Number(el.querySelector('input').value)})).filter(x=>x.recipeId&&x.servings>0);if(!name||!its.length){toast('Agrega nombre y al menos una receta');return}let obj={...p,id:p.id||uid(),name,description:$('mpDesc').value.trim(),items:its,updatedAt:Date.now()};let ix=db.packages.findIndex(x=>x.id===obj.id);if(ix>=0)db.packages[ix]=obj;else db.packages.push(obj);saveDB();closeModal();renderPackages();renderBuilder();toast('Paquete guardado')}}
+function renderPackages(){$('packageList').innerHTML=db.packages.length?db.packages.map(p=>`<div class="package-card"><div class="split"><div><h4>${esc(p.name)}</h4><div class="muted small-text">${esc(p.description||'Sin descripción')} · ${p.items.length} preparaciones</div></div><div class="inline-actions"><button class="btn small" onclick="editPackage('${p.id}')">Editar</button><button class="btn small danger" onclick="deletePackage('${p.id}')">Borrar</button></div></div><div class="muted small-text" style="margin-top:8px">${p.items.map(x=>esc(db.recipes.find(r=>r.id===x.recipeId)?.name||'Receta eliminada')+' × '+x.servings).join(' · ')}</div></div>`).join(''):'<div class="empty">Todavía no hay paquetes. Guarda las combinaciones que más utilizas.</div>'}
+function deletePackage(id){if(!confirm('¿Eliminar este paquete? No se borrarán las recetas.'))return;db.packages=db.packages.filter(p=>p.id!==id);saveDB();renderPackages()}
+function renderBuilder(){let rs=$('qRecipe'),rv=rs.value;rs.innerHTML='<option value="">Seleccionar receta…</option>'+db.recipes.map(r=>`<option value="${r.id}">${esc(r.name)} · ${money(recipeCost(r))}/porción</option>`).join('');if(db.recipes.some(r=>r.id===rv))rs.value=rv;let ps=$('qPackage'),pv=ps.value;ps.innerHTML='<option value="">Seleccionar paquete…</option>'+db.packages.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(db.packages.some(p=>p.id===pv))ps.value=pv;$('quoteItems').innerHTML=items.length?items.map((x,n)=>{let r=db.recipes.find(z=>z.id===x.recipeId),label=x.snapshotName||r?.name||'Receta eliminada';return `<div class="split list-row"><div><b>${esc(label)}</b><div class="muted small-text">${x.servings} porciones por persona · ${x.snapshotUnitCost!==undefined?money(x.snapshotUnitCost)+'/porción histórica':r?money(recipeCost(r))+'/porción':'Costo histórico'}</div></div><div class="inline-actions"><b>${money((x.snapshotUnitCost??(r?recipeCost(r):0))*(Number(x.servings)||0)*(Number($('qPeople').value)||0))}</b><button class="btn small danger" onclick="removeQuoteItem(${n})">×</button></div></div>`}).join(''):'<div class="empty">Agrega recetas o un paquete para calcular el costo del evento.</div>';$('extraList').innerHTML=extras.length?extras.map((x,n)=>`<div class="split list-row"><span><b>${esc(x.name)}</b><div class="muted small-text">${x.mode==='perPerson'?'Por persona':'Costo fijo'}</div></span><span><b>${money(Number(x.cost)*(x.mode==='perPerson'?(Number($('qPeople').value)||0):1))}</b><button class="btn small danger" onclick="removeExtra(${n})">×</button></span></div>`).join(''):'<div class="empty">Sin gastos adicionales.</div>';updateCalc()}
+function removeQuoteItem(n){items.splice(n,1);renderBuilder()}function removeExtra(n){extras.splice(n,1);renderBuilder()}
+$('addRecipeToQuote').onclick=()=>{let r=db.recipes.find(x=>x.id===$('qRecipe').value),servings=Number($('qServings').value);if(!r||servings<=0){toast('Selecciona receta y porciones válidas');return}items.push({recipeId:r.id,servings});renderBuilder()};$('addPackageToQuote').onclick=()=>{let p=db.packages.find(x=>x.id===$('qPackage').value);if(!p){toast('Selecciona un paquete');return}p.items.forEach(x=>items.push({...x}));renderBuilder();toast('Paquete agregado')};$('addExtra').onclick=()=>{let name=$('extraName').value.trim(),cost=Number($('extraCost').value),mode=$('extraMode').value;if(!name||!Number.isFinite(cost)||cost<0){toast('Escribe concepto y costo válido');return}extras.push({name,cost,mode});$('extraName').value='';$('extraCost').value='';renderBuilder()};
+function calculations(){let people=Math.max(0,Number($('qPeople').value)||0),food=items.reduce((s,x)=>{let r=db.recipes.find(z=>z.id===x.recipeId),unit=x.snapshotUnitCost??(r?recipeCost(r):0);return s+unit*(Number(x.servings)||0)*people},0),extra=extras.reduce((s,x)=>s+(Number(x.cost)||0)*(x.mode==='perPerson'?people:1),0),cost=food+extra,margin=Math.min(95,Math.max(0,Number($('qMargin').value)||0))/100,suggested=margin<1?cost/(1-margin):cost,base=priceTouched&&$('qPrice').value!==''?Math.max(0,Number($('qPrice').value)||0):suggested,discount=Math.max(0,Number($('qDiscount').value)||0),total=Math.max(0,base-discount),deposit=Math.max(0,Number($('qDeposit').value)||0);return {food,extra,cost,suggested,base,discount,total,deposit,profit:total-cost,balance:Math.max(0,total-deposit),people}}
+function updateCalc(){let c=calculations();$('calcCost').textContent=money(c.cost);$('calcSuggested').textContent=money(c.suggested);$('calcProfit').textContent=money(c.profit);$('calcDiscount').textContent=money(c.discount);$('calcTotal').textContent=money(c.total);$('calcBalance').textContent=money(c.balance);$('calcPerPerson').textContent=money(c.people?c.total/c.people:0);if(!priceTouched)$('qPrice').value=c.suggested.toFixed(2)}
+['qPeople','qMargin','qDeposit','qDiscount'].forEach(id=>$(id).addEventListener('input',()=>{updateCalc();if(id==='qPeople')renderBuilder()}));$('qPrice').addEventListener('input',()=>{priceTouched=true;updateCalc()});
+function resetBuilder(){editingQuote=null;items=[];extras=[];priceTouched=false;['qClient','qPhone','qEmail','qEvent','qDate','qTime','qLocation','qNotes','qInternalNotes'].forEach(id=>$(id).value='');$('qPeople').value=30;$('qStatus').value='Pendiente';$('qMargin').value=30;$('qPrice').value='';$('qDiscount').value=0;$('qDeposit').value=0;$('qDeposit').disabled=false;$('builderTitle').textContent='Nueva cotización';renderBuilder()}
+function loadQuote(id){let q=db.quotes.find(x=>x.id===id);if(!q)return;editingQuote=id;items=JSON.parse(JSON.stringify(q.items||[]));(q.itemsSnapshot||[]).forEach((s,i)=>{if(items[i]){items[i].snapshotName=s.name;items[i].snapshotUnitCost=Number(s.unitCost)||0}});extras=JSON.parse(JSON.stringify(q.extras||[]));priceTouched=true;showPage('builder');$('qClient').value=q.client||'';$('qPhone').value=q.phone||'';$('qEmail').value=q.email||'';$('qEvent').value=q.event||'';$('qDate').value=q.date||'';$('qTime').value=q.time||'';$('qLocation').value=q.location||'';$('qPeople').value=q.people||1;$('qStatus').value=q.status||'Pendiente';$('qNotes').value=q.notes||'';$('qInternalNotes').value=q.internalNotes||'';$('qMargin').value=q.margin??30;$('qPrice').value=q.basePrice??((Number(q.total)||0)+(Number(q.discount)||0));$('qDiscount').value=q.discount||0;$('qDeposit').value=0;$('qDeposit').disabled=true;$('builderTitle').textContent='Editar cotización';renderBuilder()}
+function quoteObject(){let c=calculations(),snapshot=items.map(x=>{let r=db.recipes.find(z=>z.id===x.recipeId),unit=x.snapshotUnitCost??(r?recipeCost(r):0),name=x.snapshotName||r?.name||'Platillo';return {recipeId:x.recipeId,name,servings:Number(x.servings)||0,unitCost:unit,subtotal:unit*(Number(x.servings)||0)*c.people}});return {id:editingQuote||uid(),created:Date.now(),client:$('qClient').value.trim(),phone:$('qPhone').value.trim(),email:$('qEmail').value.trim(),event:$('qEvent').value.trim(),date:$('qDate').value,time:$('qTime').value.trim(),location:$('qLocation').value.trim(),people:c.people,status:$('qStatus').value,notes:$('qNotes').value,internalNotes:$('qInternalNotes').value,items:JSON.parse(JSON.stringify(items)),itemsSnapshot:snapshot,extras:JSON.parse(JSON.stringify(extras)),margin:Number($('qMargin').value)||0,basePrice:c.base,discount:c.discount,cost:c.cost,total:c.total,profit:c.profit,deposit:c.deposit,balance:c.balance}}
+function saveQuote(){let q=quoteObject();if(!q.client||q.people<1||!q.items.length){toast('Completa cliente, personas y al menos una receta');return}if(q.discount>q.basePrice){toast('El descuento no puede superar el precio base');return}let ix=db.quotes.findIndex(x=>x.id===q.id);if(ix>=0){let old=db.quotes[ix];q.created=old.created;q.payments=old.payments||[];q.deposit=sumPayments(q);q.balance=Math.max(0,q.total-q.deposit);if(q.deposit>q.total){toast('El total no puede ser menor que los pagos ya recibidos');return}db.quotes[ix]=q}else{q.payments=[];if(q.deposit>0)q.payments.push({id:uid(),date:today(),amount:q.deposit,method:'Efectivo',note:'Anticipo inicial'});q.deposit=sumPayments(q);q.balance=Math.max(0,q.total-q.deposit);if(q.deposit>q.total){toast('El anticipo no puede superar el total');return}db.quotes.push(q)}if(!saveDB())return;editingQuote=null;showPage('quotes');toast('Cotización guardada correctamente')}
+$('saveQuote').onclick=saveQuote;$('previewQuote').onclick=()=>{let q=quoteObject();if(!q.client){toast('Agrega el nombre del cliente');return}printQuote(q)};$('cancelBuilder').onclick=()=>{if(confirm('¿Salir sin guardar los cambios de esta cotización?')){resetBuilder();showPage('quotes')}};
+function duplicateQuote(id){let q=db.quotes.find(x=>x.id===id);if(!q)return;resetBuilder();showPage('builder');items=JSON.parse(JSON.stringify(q.items||[]));(q.itemsSnapshot||[]).forEach((s,i)=>{if(items[i]){items[i].snapshotName=s.name;items[i].snapshotUnitCost=Number(s.unitCost)||0}});extras=JSON.parse(JSON.stringify(q.extras||[]));[['qClient',q.client],['qPhone',q.phone],['qEmail',q.email],['qEvent',q.event],['qTime',q.time],['qLocation',q.location],['qPeople',q.people],['qNotes',q.notes],['qInternalNotes',q.internalNotes],['qMargin',q.margin],['qPrice',q.basePrice??q.total],['qDiscount',q.discount||0]].forEach(([id,v])=>$(id).value=v??'');$('qDate').value='';$('qStatus').value='Pendiente';$('qDeposit').value=0;priceTouched=true;$('builderTitle').textContent='Nueva cotización · copia';renderBuilder()}
+function renderQuotes(){let s=$('quoteSearch').value.toLowerCase(),st=$('quoteStatus').value,arr=[...db.quotes].filter(q=>(q.client+' '+q.event+' '+(q.phone||'')).toLowerCase().includes(s)&&(!st||q.status===st)).sort((a,b)=>(b.created||0)-(a.created||0));$('quoteRows').innerHTML=arr.length?arr.map(q=>{let paid=sumPayments(q),balance=Math.max(0,(Number(q.total)||0)-paid);return `<tr><td>${esc(q.date||'—')}</td><td><b>${esc(q.client)}</b><div class="muted">${esc(q.event||'Evento')} · ${esc(q.phone||'Sin teléfono')}</div></td><td>${q.people||0}</td><td>${money(q.total)}</td><td>${money(paid)}</td><td>${money(balance)}</td><td><span class="status status-${statusSlug(q.status)}">${esc(q.status||'Pendiente')}</span></td><td><div class="inline-actions"><button class="btn small" onclick="loadQuote('${q.id}')">Abrir</button><button class="btn small" onclick="managePayments('${q.id}')">Pagos</button><button class="btn small" onclick="duplicateQuote('${q.id}')">Duplicar</button><button class="btn small" onclick="printSaved('${q.id}')">Imprimir</button><button class="btn small danger" onclick="deleteQuote('${q.id}')">Borrar</button></div></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">No hay cotizaciones que coincidan.</td></tr>'}
+$('quoteSearch').oninput=renderQuotes;$('quoteStatus').onchange=renderQuotes;
+function managePayments(id){let q=db.quotes.find(x=>x.id===id);if(!q)return;q.payments??=[];let paid=sumPayments(q),balance=Math.max(0,q.total-paid);let list=q.payments.map(p=>`<div class="payment-row"><div><b>${money(p.amount)}</b><div class="muted small-text">${esc(p.date||'')} · ${esc(p.method||'Sin método')} ${p.note?'· '+esc(p.note):''}</div></div><button class="btn small danger" onclick="removePayment('${q.id}','${p.id}')">Quitar</button></div>`).join('')||'<div class="empty">Todavía no hay pagos registrados.</div>';modal('Pagos · '+q.client,`<div class="kpis"><div><span>Total</span><strong>${money(q.total)}</strong></div><div><span>Pagado</span><strong>${money(paid)}</strong></div><div><span>Saldo</span><strong>${money(balance)}</strong></div></div><div style="margin:14px 0">${list}</div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><h4>Registrar abono</h4><div class="two"><div class="field"><label>IMPORTE ($)</label><input id="payAmount" type="number" min=".01" max="${balance}" step=".01"></div><div class="field"><label>FECHA</label><input id="payDate" type="date" value="${today()}"></div></div><div class="two"><div class="field"><label>MÉTODO</label><select id="payMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Depósito</option><option>Otro</option></select></div><div class="field"><label>REFERENCIA / NOTA</label><input id="payNote" placeholder="Folio, banco..."></div></div><button class="btn primary" id="savePayment" ${balance<=0?'disabled':''}>Registrar abono</button>`);$('savePayment').onclick=()=>{let amount=Number($('payAmount').value),date=$('payDate').value;if(!Number.isFinite(amount)||amount<=0||!date){toast('Indica importe y fecha válidos');return}if(amount>Math.max(0,q.total-sumPayments(q))+.009){toast('El abono supera el saldo pendiente');return}q.payments.push({id:uid(),amount,date,method:$('payMethod').value,note:$('payNote').value.trim()});q.deposit=sumPayments(q);q.balance=Math.max(0,q.total-q.deposit);saveDB();renderQuotes();renderDashboard();managePayments(id);toast('Abono registrado')}}
+function removePayment(qid,pid){let q=db.quotes.find(x=>x.id===qid);if(!q||!confirm('¿Eliminar este registro de pago?'))return;q.payments=q.payments.filter(p=>p.id!==pid);q.deposit=sumPayments(q);q.balance=Math.max(0,q.total-q.deposit);saveDB();renderQuotes();renderDashboard();managePayments(qid)}
+function deleteQuote(id){if(!confirm('¿Eliminar definitivamente esta cotización?'))return;db.quotes=db.quotes.filter(q=>q.id!==id);saveDB();renderQuotes();renderDashboard()}
+function quotePrintMarkup(q){let biz=db.settings||{},snap=q.itemsSnapshot||[],lines=snap.length?snap.map(x=>`<tr><td>${esc(x.name)}</td><td>${Number(q.people)||0}</td><td>${Number(x.servings)||0} por persona</td><td>Incluido</td></tr>`).join(''):(q.items||[]).map(x=>`<tr><td>${esc(db.recipes.find(r=>r.id===x.recipeId)?.name||'Platillo')}</td><td>${q.people}</td><td>${x.servings} por persona</td><td>Incluido</td></tr>`).join(''),ex=(q.extras||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.mode==='perPerson'?q.people:1}</td><td>${x.mode==='perPerson'?'Por persona':'Servicio'}</td><td>Incluido</td></tr>`).join(''),paid=sumPayments(q),balance=Math.max(0,q.total-paid),base=Number(q.basePrice??(q.total+(q.discount||0)));return `<div class="print-head"><div><div style="font-size:23px;font-weight:bold">${esc(biz.name||'Cotización')}</div><div>${esc(biz.address||'')}</div><div>${esc(biz.phone||'')}</div></div><div style="text-align:right"><b>COTIZACIÓN</b><div>Folio: ${esc(String(q.id).slice(-8).toUpperCase())}</div><div>Emitida: ${new Date().toLocaleDateString('es-MX')}</div></div></div><div class="print-meta"><b>Cliente:</b> ${esc(q.client)}${q.phone?'<br><b>Teléfono:</b> '+esc(q.phone):''}${q.email?'<br><b>Correo:</b> '+esc(q.email):''}<br><b>Evento:</b> ${esc(q.event||'Servicio de alimentos')}<br><b>Fecha:</b> ${esc(q.date||'Por definir')} ${esc(q.time||'')}<br><b>Personas:</b> ${Number(q.people)||0}${q.location?'<br><b>Ubicación:</b> '+esc(q.location):''}</div><h3>Propuesta de servicio</h3><table><thead><tr><th>Concepto</th><th>Cantidad</th><th>Detalle</th><th>Estado</th></tr></thead><tbody>${lines}${ex}</tbody></table><div class="print-total"><p><span>Precio base</span><b>${money(base)}</b></p>${Number(q.discount)>0?`<p><span>Descuento</span><b>− ${money(q.discount)}</b></p>`:''}<p style="font-size:17px"><span>Total</span><b>${money(q.total)}</b></p><p><span>Anticipos recibidos</span><b>${money(paid)}</b></p><p><span>Saldo pendiente</span><b>${money(balance)}</b></p><p><span>Precio por persona</span><b>${money(q.total/(Number(q.people)||1))}</b></p></div>${q.notes?`<div style="margin-top:18px"><b>Detalles y condiciones</b><p>${esc(q.notes).replace(/\n/g,'<br>')}</p></div>`:''}${biz.terms?`<div style="margin-top:14px">${esc(biz.terms).replace(/\n/g,'<br>')}</div>`:''}<p style="font-size:11px;color:#666;margin-top:28px">Gracias por considerar nuestros servicios.</p>`}
+function printQuote(q){$('printArea').innerHTML=quotePrintMarkup(q);window.print()}function printSaved(id){let q=db.quotes.find(x=>x.id===id);if(q)printQuote(q)}
+$('newQuote').onclick=$('newQuoteTop').onclick=()=>{resetBuilder();showPage('builder')};$('addIngredient').onclick=()=>editIngredient('');$('addRecipe').onclick=()=>editRecipe('');$('addPackage').onclick=()=>editPackage('');
+function fillSettings(){let s=db.settings;$('bizName').value=s.name||'';$('bizPhone').value=s.phone||'';$('bizAddress').value=s.address||'';$('bizTerms').value=s.terms||''}$('saveSettings').onclick=()=>{db.settings={name:$('bizName').value.trim(),phone:$('bizPhone').value.trim(),address:$('bizAddress').value.trim(),terms:$('bizTerms').value.trim()};saveDB();toast('Datos del negocio guardados')};
+function backup(){let saved={};try{saved=JSON.parse(localStorage.getItem('cotizafacil_db')||'{}')}catch(e){};db.meta={...(db.meta||{}),version:'5.0.0',backupAt:new Date().toISOString()};let payload={app:'CotizaFácil',version:'5.0.0',exportedAt:new Date().toISOString(),data:{...saved,...db,inventory:saved.inventory||[],suppliers:saved.suppliers||[],stockMoves:saved.stockMoves||[],expenses:saved.expenses||[],team:saved.team||[],workspace:saved.workspace||{}}},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cotizafacil-respaldo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);toast('Respaldo descargado')}$('backupBtn').onclick=$('backupBtn2').onclick=backup;$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let raw=JSON.parse(await f.text()),d=raw.data||raw;if(!d||!Array.isArray(d.ingredients)||!Array.isArray(d.recipes)||!Array.isArray(d.quotes))throw Error('Formato');if(!confirm('La importación reemplazará los datos actuales de este dispositivo. ¿Continuar?'))return;db={...d,packages:Array.isArray(d.packages)?d.packages:[],settings:d.settings||demo.settings};db.quotes.forEach(q=>{q.payments=Array.isArray(q.payments)?q.payments:((Number(q.deposit)||0)>0?[{id:uid(),date:today(),amount:Number(q.deposit)||0,method:'No especificado',note:'Anticipo migrado'}]:[]);q.deposit=sumPayments(q);q.balance=Math.max(0,(Number(q.total)||0)-q.deposit)});saveDB();location.reload()}catch(err){alert('No se pudo importar. El archivo no parece un respaldo válido de CotizaFácil.')}e.target.value=''};
+$('exportQuotes').onclick=()=>{let rows=[['Fecha','Cliente','Teléfono','Evento','Fecha evento','Personas','Estado','Total','Pagado','Saldo','Utilidad estimada'],...db.quotes.map(q=>[q.created?new Date(q.created).toLocaleDateString('es-MX'):'',q.client,q.phone,q.event,q.date,q.people,q.status,q.total,sumPayments(q),Math.max(0,q.total-sumPayments(q)),q.profit])],csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cotizafacil-cotizaciones-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('resetDemo').onclick=()=>{if(confirm('Esto reemplazará todos tus datos por los ejemplos iniciales. Descarga un respaldo antes. ¿Continuar?')){db=JSON.parse(JSON.stringify(demo));saveDB();location.reload()}};
+window.editIngredient=editIngredient;window.deleteIngredient=deleteIngredient;window.editRecipe=editRecipe;window.deleteRecipe=deleteRecipe;window.editPackage=editPackage;window.deletePackage=deletePackage;window.removeQuoteItem=removeQuoteItem;window.removeExtra=removeExtra;window.loadQuote=loadQuote;window.managePayments=managePayments;window.removePayment=removePayment;window.duplicateQuote=duplicateQuote;window.printSaved=printSaved;window.deleteQuote=deleteQuote;
+// Conserva una copia íntegra del almacenamiento previo a la actualización.
+try{const rawBeforeUpgrade=localStorage.getItem('cotizafacil_db');if(rawBeforeUpgrade&&!localStorage.getItem('cotizafacil_pre_v4'))localStorage.setItem('cotizafacil_pre_v4',rawBeforeUpgrade)}catch(e){}
+loadDB();fillSettings();renderDashboard(); // Carga inicial ligera: las demás secciones se dibujan al abrirlas desde la navegación.
+// Capa de mejoras 3.1: estado de conexión, guardado visible y diagnóstico operativo.
+(function(){
+ const net=$('networkState');
+ function paintNetwork(){if(!net)return;const online=navigator.onLine;net.textContent=online?'En línea':'Sin conexión';net.classList.toggle('offline',!online);}
+ window.addEventListener('online',paintNetwork);window.addEventListener('offline',paintNetwork);paintNetwork();
+ const oldSaveDB=saveDB;saveDB=function(){const ok=oldSaveDB();if(ok){const state=$('saveState');if(state&&state.textContent!=='Borrador')state.textContent='Guardado ✓';}return ok};
+ // Evita perder un borrador por cerrar o recargar accidentalmente la pestaña.
+ let dirty=false;['qClient','qPhone','qEmail','qEvent','qDate','qTime','qLocation','qPeople','qStatus','qNotes','qInternalNotes','qMargin','qPrice','qDiscount','qDeposit'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{dirty=true;const st=$('saveState');if(st&&editingQuote)st.textContent='Cambios sin guardar'});});
+ window.addEventListener('beforeunload',e=>{if(dirty&&$('builder')?.classList.contains('active')){e.preventDefault();e.returnValue='';}});
+ document.addEventListener('click',e=>{if($('builder')?.classList.contains('active')&&e.target.closest('#addRecipeToQuote,#addPackageToQuote,#addExtra,.recipe-line button,#quoteItems button,#extraList button')){dirty=true;const st=$('saveState');if(st)st.textContent='Cambios sin guardar'}});
+ const originalReset=resetBuilder;resetBuilder=function(){dirty=false;return originalReset()};
+ const originalSave=saveQuote;saveQuote=function(){originalSave();if(!$('builder')?.classList.contains('active'))dirty=false};$('saveQuote').onclick=saveQuote;
+ // Atajo Cmd/Ctrl + K para ir rápidamente a una sección; Escape cierra ventanas.
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const pages=['dashboard','quotes','builder','recipes','ingredients','packages','settings'];const choice=prompt('Ir a sección:\n1 Resumen\n2 Cotizaciones\n3 Cotizar evento\n4 Recetas\n5 Insumos\n6 Paquetes\n7 Ajustes');const p=pages[(Number(choice)||0)-1];if(p)showPage(p)}if(e.key==='Escape'&&$('modal')?.classList.contains('show'))closeModal()});
+})();
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(e=>console.warn('Service worker:',e));
+
+// ====================== COTIZAFÁCIL 4.0 ======================
+(function(){
+ const $id=id=>document.getElementById(id);
+ const moneyFmt=n=>money(Number(n)||0);
+ let calCursor=new Date();calCursor.setDate(1);
+ let selectedClientKey='';
+ const activeQuotes=()=>db.quotes.filter(q=>!String(q.status||'').toLowerCase().startsWith('cancel'));
+ const norm=s=>String(s||'').trim().toLocaleLowerCase('es-MX');
+ const clientKey=q=>norm(q.phone)||norm(q.email)||norm(q.client);
+ const dateParts=iso=>{const a=String(iso||'').split('-').map(Number);return a.length===3?new Date(a[0],a[1]-1,a[2]):null};
+ const monthName=d=>d.toLocaleDateString('es-MX',{month:'long',year:'numeric'});
+ const origShowPage=showPage;
+ showPage=function(p){
+   if(p!=='builder'&&$('builder')?.classList.contains('active')&&window.__cfDirty&&!confirm('Tienes cambios sin guardar. ¿Salir de la cotización? El borrador permanecerá temporalmente en esta pestaña.'))return;
+   origShowPage(p);
+   if(p==='calendar')renderCalendar();
+   if(p==='clients')renderClients();
+   if(p==='profitability')renderProfitability();
+ };
+ // Guardado seguro: conserva dos respaldos locales además del respaldo previo a v4.
+ const baseSaveDB=saveDB;
+ saveDB=function(){
+   const ok=baseSaveDB();
+   if(ok){try{
+     const current=localStorage.getItem('cotizafacil_db');
+     const latest=localStorage.getItem('cotizafacil_autobackup_latest');
+     if(latest)localStorage.setItem('cotizafacil_autobackup_previous',latest);
+     if(current)localStorage.setItem('cotizafacil_autobackup_latest',current);
+     localStorage.setItem('cotizafacil_autobackup_time',new Date().toISOString());
+   }catch(e){console.warn('No se pudo actualizar el respaldo automático local',e)}}
+   return ok;
+ };
+ window.__cfDirty=false;
+ const builder=$('builder');
+ if(builder){
+   builder.addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))markDirty()});
+   builder.addEventListener('change',e=>{if(e.target.matches('input,select,textarea'))markDirty()});
+   builder.addEventListener('click',e=>{if(e.target.closest('#addRecipeToQuote,#addPackageToQuote,#addExtra,#quoteItems button,#extraList button'))markDirty()});
+ }
+ function markDirty(){window.__cfDirty=true;const st=$('saveState');if(st)st.textContent='Cambios sin guardar'}
+ const origReset=resetBuilder;
+ resetBuilder=function(){window.__cfDirty=false;return origReset()};
+ const origSaveQuote=saveQuote;
+ saveQuote=function(){
+   const candidate=quoteObject();
+   if(candidate.date){
+     const clash=db.quotes.find(q=>q.id!==candidate.id&&q.date===candidate.date&&!String(q.status||'').toLowerCase().startsWith('cancel'));
+     if(clash&&!confirm('Ya existe un evento registrado para '+candidate.date+': '+(clash.client||'otro cliente')+'. ¿Deseas guardar de todos modos?'))return;
+   }
+   origSaveQuote();
+   if(!$('builder')?.classList.contains('active'))window.__cfDirty=false;
+ };
+ $('saveQuote').onclick=saveQuote;
+ window.addEventListener('beforeunload',e=>{if(window.__cfDirty&&$('builder')?.classList.contains('active')){e.preventDefault();e.returnValue=''}});
+ // Respaldo y recuperación de emergencia desde Ajustes.
+ const settingsCard=$('storageStatus')?.parentElement;
+ if(settingsCard){
+   const recovery=document.createElement('div');recovery.className='actions';recovery.style.marginTop='10px';
+   recovery.innerHTML='<button class="btn" id="recoverAutoBackup">↶ Recuperar respaldo anterior</button><button class="btn" id="downloadAutoBackup">↓ Descargar último respaldo automático</button>';
+   settingsCard.appendChild(recovery);
+   const info=document.createElement('p');info.className='muted small-text';info.id='autoBackupInfo';settingsCard.appendChild(info);
+   const t=localStorage.getItem('cotizafacil_autobackup_time');info.textContent=t?'Último respaldo automático local: '+new Date(t).toLocaleString('es-MX'):'El respaldo automático se irá creando al guardar cambios.';
+   $('recoverAutoBackup').onclick=()=>{
+     const raw=localStorage.getItem('cotizafacil_autobackup_previous')||localStorage.getItem('cotizafacil_pre_v4');
+     if(!raw){toast('No hay respaldo anterior disponible');return}
+     if(!confirm('Se reemplazarán los datos actuales por el respaldo local anterior. Descarga primero un respaldo de los datos actuales. ¿Continuar?'))return;
+     try{const d=JSON.parse(raw);if(!Array.isArray(d.quotes)||!Array.isArray(d.recipes)||!Array.isArray(d.ingredients))throw Error('invalid');localStorage.setItem('cotizafacil_db',raw);location.reload()}catch(e){toast('El respaldo anterior no es válido')}
+   };
+   $('downloadAutoBackup').onclick=()=>{
+     const raw=localStorage.getItem('cotizafacil_autobackup_latest')||localStorage.getItem('cotizafacil_db');
+     if(!raw){toast('No hay datos para respaldar');return}
+     const blob=new Blob([JSON.stringify({app:'CotizaFácil',version:'4.0.0',exportedAt:new Date().toISOString(),data:JSON.parse(raw)},null,2)],{type:'application/json'});
+     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cotizafacil-respaldo-automatico-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   };
+ }
+ // Calendario mensual con navegación y acceso directo a cada cotización.
+ function renderCalendar(){
+   const y=calCursor.getFullYear(),m=calCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+   $('calMonthLabel').textContent=monthName(calCursor);
+   const events=activeQuotes().filter(q=>q.date&&dateParts(q.date));
+   const byDate={};events.forEach(q=>(byDate[q.date]??=[]).push(q));
+   const cells=['L','M','M','J','V','S','D'].map(x=>'<div class="calendar-day-head">'+x+'</div>');
+   for(let i=0;i<42;i++){
+     let day,dt,cls='',iso;
+     if(i<start){day=prevDays-start+i+1;dt=new Date(y,m-1,day);cls='outside'}
+     else if(i>=start+days){day=i-start-days+1;dt=new Date(y,m+1,day);cls='outside'}
+     else{day=i-start+1;dt=new Date(y,m,day)}
+     iso=dateLocal(dt);if(iso===today())cls+=' today';
+     const dayEvents=byDate[iso]||[];
+     cells.push('<div class="calendar-cell '+cls+'"><div class="calendar-date">'+day+'</div>'+dayEvents.slice(0,3).map(q=>'<button class="calendar-event '+(String(q.status||'').toLowerCase().startsWith('pend')?'pending':'')+'" data-calquote="'+esc(q.id)+'" title="'+esc(q.client)+'">'+esc(q.client||'Evento')+'</button>').join('')+(dayEvents.length>3?'<div class="muted" style="font-size:9px">+'+(dayEvents.length-3)+' más</div>':'')+'</div>');
+   }
+   $('calendarGrid').innerHTML=cells.join('');
+   const monthEvents=events.filter(q=>q.date.startsWith(y+'-'+String(m+1).padStart(2,'0'))).sort((a,b)=>a.date.localeCompare(b.date));
+   $('calCount').textContent=monthEvents.length+' eventos';
+   $('calendarEvents').innerHTML=monthEvents.length?monthEvents.map(q=>'<div class="list-row split"><div><b>'+esc(q.client)+'</b><div class="muted small-text">'+esc(q.date)+' · '+esc(q.event||'Evento')+' · '+(q.people||0)+' personas</div></div><div class="inline-actions"><span class="status status-'+statusSlug(q.status)+'">'+esc(q.status||'Pendiente')+'</span><button class="btn small" data-calquote="'+esc(q.id)+'">Abrir</button></div></div>').join(''):'<div class="empty">No hay eventos en este mes.</div>';
+ }
+ $('calPrev').onclick=()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCalendar()};
+ $('calNext').onclick=()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCalendar()};
+ $('calendarNew').onclick=()=>{resetBuilder();showPage('builder')};
+ $('calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-calquote]');if(b){window.__cfDirty=false;loadQuote(b.dataset.calquote)}});
+ $('calendarEvents').addEventListener('click',e=>{const b=e.target.closest('[data-calquote]');if(b){window.__cfDirty=false;loadQuote(b.dataset.calquote)}});
+ // CRM construido desde las cotizaciones existentes; no duplica ni altera registros.
+ function groupedClients(){
+   const map=new Map();
+   db.quotes.forEach(q=>{
+     const key=clientKey(q);if(!key)return;
+     if(!map.has(key))map.set(key,{key,name:q.client||'Cliente',phone:q.phone||'',email:q.email||'',quotes:[]});
+     const c=map.get(key);c.quotes.push(q);if(!c.phone&&q.phone)c.phone=q.phone;if(!c.email&&q.email)c.email=q.email;
+     if((q.created||0)>(c.latest||0)){c.latest=q.created;c.name=q.client||c.name}
+   });
+   return [...map.values()].sort((a,b)=>(b.latest||0)-(a.latest||0));
+ }
+ function renderClients(){
+   const term=norm($('clientSearch').value),list=groupedClients().filter(c=>norm([c.name,c.phone,c.email].join(' ')).includes(term));
+   $('clientList').innerHTML=list.length?list.map(c=>'<div class="client-row"><div><button class="client-select" data-client="'+esc(c.key)+'">'+esc(c.name)+'</button><div class="client-stats">'+(c.phone?'<span>☎ '+esc(c.phone)+'</span>':'')+(c.email?'<span>✉ '+esc(c.email)+'</span>':'')+'<span>'+c.quotes.length+' cotización(es)</span></div></div><button class="btn small" data-client="'+esc(c.key)+'">Ver ficha</button></div>').join(''):'<div class="empty">No hay clientes que coincidan. Los clientes aparecen al guardar cotizaciones.</div>';
+   if(selectedClientKey)renderClientDetail(selectedClientKey);
+ }
+ function renderClientDetail(key){
+   const c=groupedClients().find(x=>x.key===key);if(!c){$('clientDetail').textContent='Selecciona un cliente para ver su historial.';return}
+   const total=c.quotes.filter(q=>!String(q.status||'').toLowerCase().startsWith('cancel')).reduce((s,q)=>s+(Number(q.total)||0),0);
+   const paid=c.quotes.reduce((s,q)=>s+sumPayments(q),0);
+   $('clientDetail').innerHTML='<div class="split"><h3 style="margin:0 0 8px">'+esc(c.name)+'</h3><button class="btn primary small" id="clientNewQuote">＋ Cotizar de nuevo</button></div><div class="client-stats">'+(c.phone?'<span>Teléfono: '+esc(c.phone)+'</span>':'')+(c.email?'<span>Correo: '+esc(c.email)+'</span>':'')+'</div><div class="kpis" style="margin:12px 0"><div><span>Cotizaciones</span><strong>'+c.quotes.length+'</strong></div><div><span>Valor no cancelado</span><strong>'+moneyFmt(total)+'</strong></div><div><span>Pagos registrados</span><strong>'+moneyFmt(paid)+'</strong></div></div>'+[...c.quotes].sort((a,b)=>(b.created||0)-(a.created||0)).map(q=>'<div class="list-row split"><div><b>'+esc(q.event||'Evento')+'</b><div class="muted small-text">'+esc(q.date||'Sin fecha')+' · '+esc(q.status||'Pendiente')+'</div></div><div class="inline-actions"><b>'+moneyFmt(q.total)+'</b><button class="btn small" data-clientquote="'+esc(q.id)+'">Abrir</button></div></div>').join('');
+ }
+ $('clientSearch').oninput=renderClients;
+ $('clientList').addEventListener('click',e=>{const b=e.target.closest('[data-client]');if(b){selectedClientKey=b.dataset.client;renderClientDetail(selectedClientKey)}});
+ $('clientDetail').addEventListener('click',e=>{const b=e.target.closest('[data-clientquote]');if(b){window.__cfDirty=false;loadQuote(b.dataset.clientquote)}});
+ $('clientDetail').addEventListener('click',e=>{if(e.target.closest('#clientNewQuote')){const c=groupedClients().find(x=>x.key===selectedClientKey);if(!c)return;resetBuilder();showPage('builder');$('qClient').value=c.name;$('qPhone').value=c.phone;$('qEmail').value=c.email;renderBuilder();}});
+
+ // Rentabilidad por cotización, sin revelar costos en la propuesta impresa al cliente.
+ function renderProfitability(){
+   const now=today(),ym=now.slice(0,7),yr=now.slice(0,4),filter=$('profitFilter').value;
+   let arr=activeQuotes().filter(q=>filter==='month'?(q.date||'').startsWith(ym):filter==='year'?(q.date||'').startsWith(yr):true);
+   const sales=arr.reduce((s,q)=>s+(Number(q.total)||0),0),cost=arr.reduce((s,q)=>s+(Number(q.cost)||0),0),profit=arr.reduce((s,q)=>s+(Number(q.profit??((Number(q.total)||0)-(Number(q.cost)||0)))||0),0);
+   $('pSales').textContent=moneyFmt(sales);$('pCost').textContent=moneyFmt(cost);$('pProfit').textContent=moneyFmt(profit);$('pMargin').textContent=(sales?((profit/sales)*100):0).toFixed(1)+'%';
+   $('profitRows').innerHTML=arr.length?[...arr].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(q=>{let c=Number(q.cost)||0,p=Number(q.profit??((Number(q.total)||0)-c))||0,t=Number(q.total)||0;return '<tr><td>'+esc(q.date||'—')+'</td><td><b>'+esc(q.client)+'</b><div class="muted">'+esc(q.event||'Evento')+'</div></td><td>'+moneyFmt(t)+'</td><td>'+moneyFmt(c)+'</td><td><b>'+moneyFmt(p)+'</b></td><td>'+(t?(p/t*100).toFixed(1):'0.0')+'%</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No hay cotizaciones para este periodo.</td></tr>';
+ }
+ $('profitFilter').onchange=renderProfitability;
+ $('profitExport').onclick=()=>{
+   const rows=[['Fecha','Cliente','Evento','Estado','Venta','Costo','Utilidad','Margen'],...activeQuotes().map(q=>{let t=Number(q.total)||0,c=Number(q.cost)||0,p=Number(q.profit??(t-c))||0;return [q.date,q.client,q.event,q.status,t,c,p,t?p/t*100:0]})];
+   const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cotizafacil-rentabilidad-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ // Dashboard incorpora cifras mensuales sin cambiar las métricas históricas.
+ const baseDashboard=renderDashboard;
+ renderDashboard=function(){
+   baseDashboard();
+   const list=$('mMonth')?.parentElement?.parentElement;
+   if(list&&!$('dashMonthSales')){
+     list.insertAdjacentHTML('beforeend','<div><span>Ventas del mes</span><strong id="dashMonthSales">$0</strong></div><div><span>Utilidad del mes</span><strong id="dashMonthProfit">$0</strong></div>');
+   }
+   const month=today().slice(0,7),qs=activeQuotes().filter(q=>(q.date||'').startsWith(month));
+   $('dashMonthSales').textContent=moneyFmt(qs.reduce((s,q)=>s+(Number(q.total)||0),0));
+   $('dashMonthProfit').textContent=moneyFmt(qs.reduce((s,q)=>s+(Number(q.profit)||0),0));
+ };
+ // Red de seguridad: al importar, conserva el estado que se va a reemplazar.
+ const restoreInput=$('restoreFile');
+ const oldOnchange=restoreInput.onchange;
+ restoreInput.onchange=async function(e){
+   try{const raw=localStorage.getItem('cotizafacil_db');if(raw)localStorage.setItem('cotizafacil_preimport_backup',raw)}catch(err){}
+   return oldOnchange.call(this,e);
+ };
+ // Registrar el cambio de versión y actualizar indicador de respaldo.
+ try{db.meta={...(db.meta||{}),version:'4.0.0',updatedAt:new Date().toISOString()};saveDB()}catch(e){console.warn(e)}
+})();
+
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(n)||0),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),day=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let data;try{data=JSON.parse(localStorage.getItem('cotizafacil_db'))||{}}catch(e){data={}}
+data.inventory=Array.isArray(data.inventory)?data.inventory:[];
+data.suppliers=Array.isArray(data.suppliers)?data.suppliers:[];
+data.stockMoves=Array.isArray(data.stockMoves)?data.stockMoves:[];
+data.expenses=Array.isArray(data.expenses)?data.expenses:[];
+data.team=Array.isArray(data.team)?data.team:[];
+data.workspace=data.workspace||{id:'ws_'+uid(),name:data.settings?.name||'Mi negocio',type:'Restaurante',schemaVersion:1};
+function persist(){try{let old=JSON.parse(localStorage.getItem('cotizafacil_db')||'{}');localStorage.setItem('cotizafacil_db',JSON.stringify({...old,...data,meta:{...(old.meta||{}),schemaVersion:5,updatedAt:new Date().toISOString()}}));window.dispatchEvent(new CustomEvent('cotizafacil:data-changed'));return true}catch(e){alert('No se pudo guardar. Descarga un respaldo y libera espacio.');return false}}
+function modal(title,body){let m=$('modal');$('modalTitle').textContent=title;$('modalContent').innerHTML=body;m.classList.add('show')}
+function close(){ $('modal').classList.remove('show') }
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderStock(){
+ let rows=data.inventory,low=rows.filter(x=>Number(x.qty)<=Number(x.min));
+ $('stockCount').textContent=rows.length;$('stockLow').textContent=low.length;$('supplierCount').textContent=data.suppliers.length;
+ $('stockValue').textContent=fmt(rows.reduce((s,x)=>s+(Number(x.qty)||0)*(Number(x.cost)||0),0));
+ $('stockRows').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.unit)}</div></td><td>${Number(x.qty)||0}</td><td>${Number(x.min)||0} ${esc(x.unit)}</td><td>${fmt(x.cost)}</td><td>${fmt((Number(x.qty)||0)*(Number(x.cost)||0))}</td><td><button class="btn small" data-stock-edit="${x.id}">Editar</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Registra tus insumos para controlar existencias.</td></tr>';
+ $('supplierRows').innerHTML=data.suppliers.length?data.suppliers.map(x=>`<div class="list-row"><b>${esc(x.name)}</b><div class="muted small-text">${esc(x.phone||'')}${x.email?' · '+esc(x.email):''}</div></div>`).join(''):'<div class="empty">Aún no hay proveedores.</div>';
+ $('stockMoves').innerHTML=data.stockMoves.slice(-12).reverse().map(x=>`<div class="list-row split"><div><b>${esc(x.name)}</b><div class="muted small-text">${esc(x.date)} · ${esc(x.note||'')}</div></div><span class="status">${x.type==='in'?'Entrada':'Salida'} · ${x.qty}</span></div>`).join('')||'<div class="empty">Los movimientos aparecerán aquí.</div>';
+}
+function stockEditor(id){let x=data.inventory.find(z=>z.id===id)||{id:'',name:'',unit:'kg',qty:0,min:0,cost:0};modal(id?'Editar insumo':'Nuevo insumo',`<div class="field"><label>NOMBRE</label><input id="sName" value="${esc(x.name)}"></div><div class="form-grid"><div class="field"><label>UNIDAD</label><select id="sUnit">${['kg','g','l','ml','pieza','paquete','caja'].map(v=>`<option ${x.unit===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>EXISTENCIA ACTUAL</label><input id="sQty" type="number" step=".001" value="${x.qty}"></div><div class="field"><label>STOCK MÍNIMO</label><input id="sMin" type="number" step=".001" value="${x.min}"></div><div class="field"><label>COSTO POR UNIDAD ($)</label><input id="sCost" type="number" step=".01" value="${x.cost}"></div></div><button class="btn primary" id="sSave">Guardar insumo</button>`);$('sSave').onclick=()=>{let name=$('sName').value.trim(),qty=Number($('sQty').value),min=Number($('sMin').value),cost=Number($('sCost').value);if(!name||qty<0||min<0||cost<0){alert('Revisa los datos del insumo');return}let obj={...x,id:x.id||uid(),name,unit:$('sUnit').value,qty,min,cost,updatedAt:day()};let i=data.inventory.findIndex(z=>z.id===obj.id);if(i<0)data.inventory.push(obj);else data.inventory[i]=obj;persist();close();renderStock()}}
+function stockMovement(){if(!data.inventory.length){alert('Primero registra un insumo');return}modal('Registrar movimiento',`<div class="field"><label>INSUMO</label><select id="mvItem">${data.inventory.map(x=>`<option value="${x.id}">${esc(x.name)} (${x.qty} ${esc(x.unit)})</option>`).join('')}</select></div><div class="form-grid"><div class="field"><label>TIPO</label><select id="mvType"><option value="in">Entrada / compra</option><option value="out">Salida / consumo</option></select></div><div class="field"><label>CANTIDAD</label><input id="mvQty" type="number" min=".001" step=".001"></div></div><div class="field"><label>NOTA / REFERENCIA</label><input id="mvNote" placeholder="Compra, merma, evento..."></div><button class="btn primary" id="mvSave">Aplicar movimiento</button>`);$('mvSave').onclick=()=>{let x=data.inventory.find(z=>z.id===$('mvItem').value),qty=Number($('mvQty').value),type=$('mvType').value;if(!x||qty<=0){alert('Cantidad inválida');return}if(type==='out'&&qty>x.qty){alert('No hay existencia suficiente');return}x.qty+=type==='in'?qty:-qty;data.stockMoves.push({id:uid(),itemId:x.id,name:x.name,qty,type,note:$('mvNote').value.trim(),date:day()});persist();close();renderStock()}}
+function addSupplier(){modal('Nuevo proveedor',`<div class="field"><label>NOMBRE / EMPRESA</label><input id="spName"></div><div class="form-grid"><div class="field"><label>TELÉFONO</label><input id="spPhone"></div><div class="field"><label>CORREO</label><input id="spEmail" type="email"></div></div><div class="field"><label>NOTAS</label><textarea id="spNotes"></textarea></div><button class="btn primary" id="spSave">Guardar proveedor</button>`);$('spSave').onclick=()=>{let name=$('spName').value.trim();if(!name){alert('Escribe el nombre');return}data.suppliers.push({id:uid(),name,phone:$('spPhone').value,email:$('spEmail').value,notes:$('spNotes').value});persist();close();renderStock()}}
+function renderFinance(){
+ let qs=data.quotes||[],income=qs.reduce((s,q)=>s+(q.payments||[]).reduce((a,p)=>a+(Number(p.amount)||0),0),0),expenses=data.expenses.reduce((s,x)=>s+(Number(x.amount)||0),0),due=qs.filter(q=>q.status!=='Cancelado').reduce((s,q)=>s+Math.max(0,(Number(q.total)||0)-(q.payments||[]).reduce((a,p)=>a+(Number(p.amount)||0),0)),0);
+ $('finIncome').textContent=fmt(income);$('finExpense').textContent=fmt(expenses);$('finNet').textContent=fmt(income-expenses);$('finDue').textContent=fmt(due);
+ $('expenseRows').innerHTML=data.expenses.length?[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.category)}</td><td>${esc(x.supplier||'—')}</td><td>${esc(x.event||'—')}</td><td>${fmt(x.amount)}</td><td><button class="btn small danger" data-exp-del="${x.id}">Borrar</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Todavía no registras egresos.</td></tr>'
+}
+function expenseEditor(){let suppliers=data.suppliers||[],quotes=data.quotes||[];modal('Registrar egreso',`<div class="field"><label>CONCEPTO</label><input id="exName" placeholder="Gas, transporte, compra..."></div><div class="form-grid"><div class="field"><label>IMPORTE ($)</label><input id="exAmount" type="number" min=".01" step=".01"></div><div class="field"><label>FECHA</label><input id="exDate" type="date" value="${day()}"></div><div class="field"><label>CATEGORÍA</label><select id="exCat"><option>Insumos</option><option>Personal</option><option>Transporte</option><option>Servicios</option><option>Renta</option><option>Equipo</option><option>Marketing</option><option>Otro</option></select></div><div class="field"><label>PROVEEDOR</label><select id="exSupplier"><option value="">Sin proveedor</option>${suppliers.map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></div></div><div class="field"><label>ASOCIAR A EVENTO (OPCIONAL)</label><select id="exEvent"><option value="">Gasto general</option>${quotes.map(x=>`<option value="${x.id}">${esc(x.client)} · ${esc(x.date||'')}</option>`).join('')}</select></div><div class="field"><label>NOTAS</label><textarea id="exNotes"></textarea></div><button class="btn primary" id="exSave">Guardar egreso</button>`);$('exSave').onclick=()=>{let name=$('exName').value.trim(),amount=Number($('exAmount').value);if(!name||amount<=0){alert('Revisa concepto e importe');return}data.expenses.push({id:uid(),name,amount,date:$('exDate').value||day(),category:$('exCat').value,supplier:$('exSupplier').value,eventId:$('exEvent').value,event:quotes.find(q=>q.id===$('exEvent').value)?.event||'',notes:$('exNotes').value});persist();close();renderFinance()}}
+function renderTeam(){ $('workspaceName').value=data.workspace.name||'';$('workspaceType').value=data.workspace.type||'Restaurante';$('teamRows').innerHTML=data.team.length?data.team.map(x=>`<div class="list-row"><b>${esc(x.name)}</b><div class="muted small-text">${esc(x.email)} · ${esc(x.role)} · ${esc((x.permissions||[]).join(', '))}</div></div>`).join(''):'<div class="empty">No hay colaboradores configurados.</div>'}
+// Recordatorios locales: se revisan cuando la aplicación está abierta. Las notificaciones push en segundo plano se activarán con Firebase.
+async function enableReminders(){if(!('Notification' in window)){alert('Este navegador no admite notificaciones.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Recordatorios locales activados. Mantén CotizaFácil abierta para revisar próximos eventos.':'No se concedió permiso para notificaciones.');checkReminders()}
+function checkReminders(){if(!('Notification' in window)||Notification.permission!=='granted')return;let qs=JSON.parse(localStorage.getItem('cotizafacil_db')||'{}').quotes||[],now=new Date();qs.filter(q=>q.date&&q.status!=='Cancelado'&&q.status!=='Terminado').forEach(q=>{let d=new Date(q.date+'T09:00:00'),diff=Math.round((d-now)/86400000);if(diff===1){let key='cf_reminder_'+q.id+'_'+q.date;if(!localStorage.getItem(key)){new Notification('Evento mañana: '+(q.client||'Cliente'),{body:(q.event||'Evento')+' · '+(q.people||0)+' personas'});localStorage.setItem(key,'1')}}})}
+$('enableReminders').onclick=enableReminders;checkReminders();
+$('stockAdd').onclick=stockMovement;$('stockNewItem').onclick=()=>stockEditor();$('supplierAdd').onclick=addSupplier;
+$('stockRows').addEventListener('click',e=>{let b=e.target.closest('[data-stock-edit]');if(b)stockEditor(b.dataset.stockEdit)});
+$('expenseAdd').onclick=expenseEditor;
+$('expenseRows').addEventListener('click',e=>{let b=e.target.closest('[data-exp-del]');if(b&&confirm('¿Eliminar este egreso?')){data.expenses=data.expenses.filter(x=>x.id!==b.dataset.expDel);persist();renderFinance()}});
+$('expenseExport').onclick=()=>{let rows=[['Fecha','Concepto','Categoría','Proveedor','Evento','Importe'],...data.expenses.map(x=>[x.date,x.name,x.category,x.supplier,x.event,x.amount])],csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='cotizafacil-egresos-'+day()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('workspaceSave').onclick=()=>{data.workspace.name=$('workspaceName').value.trim()||'Mi negocio';data.workspace.type=$('workspaceType').value;persist();alert('Espacio guardado localmente. La cuenta en la nube se activará al configurar Firebase.')};
+$('teamAdd').onclick=()=>{let name=$('teamName').value.trim(),email=$('teamEmail').value.trim(),role=$('teamRole').value,permissions=[...document.querySelectorAll('.teamPerm:checked')].map(x=>x.value);if(!name||!email.includes('@')){alert('Escribe nombre y correo válidos');return}data.team.push({id:uid(),name,email,role,permissions,createdAt:day(),status:'pendiente_firebase'});persist();$('teamName').value='';$('teamEmail').value='';renderTeam();alert('Colaborador guardado como borrador. La invitación se enviará cuando conectemos Firebase.')};
+const baseSave=window.saveDB; // keep legacy app storage compatible
+if(typeof window.showPage==='function'){}
+const oldShow=document.querySelectorAll('.tab');oldShow.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='stock')renderStock();if(b.dataset.page==='expenses')renderFinance();if(b.dataset.page==='team')renderTeam()}));
+$('stockRows').addEventListener('click',()=>{});
+$('stockRows').addEventListener('change',()=>{});
+window.addEventListener('beforeunload',()=>persist());
+persist();
+})();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, sendPasswordResetEmail, signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, runTransaction, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAT8x3JQZdoEl3vFzhsP8-ZuRzq8HUHc6Y",
+  authDomain: "cotizafacil-9e0a2.firebaseapp.com",
+  projectId: "cotizafacil-9e0a2",
+  storageBucket: "cotizafacil-9e0a2.firebasestorage.app",
+  messagingSenderId: "506357213089",
+  appId: "1:506357213089:web:29150a26c96a10ae20cde0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const gate = $("cfAuthGate");
+const form = $("cfAuthForm");
+const errorBox = $("cfAuthError");
+const message = $("cfAuthMessage");
+let busy = false;
+let cloudReady = false;
+let saveTimer = null;
+let lastCloudWrite = 0;
+const appDataRef = businessId => doc(db, "businesses", businessId, "appData", "main");
+const syncStatus = text => {
+  const el = $("networkState");
+  if (el) {
+    el.textContent = text;
+    el.classList.toggle("offline", text !== "Sincronizado");
+  }
+};
+function currentLocalData() {
+  try { return JSON.parse(localStorage.getItem("cotizafacil_db") || "{}"); }
+  catch (_) { return {}; }
+}
+function cleanCloudData(value) {
+  const d = value && typeof value === "object" ? value : {};
+  return {
+    ...d,
+    ingredients: Array.isArray(d.ingredients) ? d.ingredients : [],
+    recipes: Array.isArray(d.recipes) ? d.recipes : [],
+    quotes: Array.isArray(d.quotes) ? d.quotes : [],
+    packages: Array.isArray(d.packages) ? d.packages : [],
+    inventory: Array.isArray(d.inventory) ? d.inventory : [],
+    suppliers: Array.isArray(d.suppliers) ? d.suppliers : [],
+    stockMoves: Array.isArray(d.stockMoves) ? d.stockMoves : [],
+    expenses: Array.isArray(d.expenses) ? d.expenses : [],
+    team: Array.isArray(d.team) ? d.team : [],
+    settings: d.settings && typeof d.settings === "object" ? d.settings : {},
+    workspace: d.workspace && typeof d.workspace === "object" ? d.workspace : {},
+    meta: { ...(d.meta || {}), schemaVersion: 6 }
+  };
+}
+async function saveCloudSnapshot(businessId) {
+  if (!cloudReady || !auth.currentUser) return;
+  const payload = currentLocalData();
+  delete payload.__cloud;
+  await setDoc(appDataRef(businessId), {
+    data: payload,
+    schemaVersion: 1,
+    updatedAt: serverTimestamp(),
+    updatedBy: auth.currentUser.uid
+  });
+  lastCloudWrite = Date.now();
+  syncStatus("Sincronizado");
+}
+function queueCloudSave() {
+  if (!cloudReady) return;
+  syncStatus("Guardando…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { await saveCloudSnapshot(workspaceIdFor(auth.currentUser.uid)); }
+    catch (error) {
+      console.error("CotizaFácil cloud save:", error);
+      syncStatus("Error de sincronización");
+      showError(error);
+    }
+  }, 900);
+}
+window.addEventListener("cotizafacil:data-changed", queueCloudSave);
+window.addEventListener("storage", event => {
+  if (event.key === "cotizafacil_db") queueCloudSave();
+});
+
+
+function showError(error) {
+  const messages = {
+    "auth/email-already-in-use": "Ese correo ya tiene una cuenta. Inicia sesión.",
+    "auth/invalid-email": "El correo no tiene un formato válido.",
+    "auth/weak-password": "La contraseña debe tener al menos 8 caracteres.",
+    "auth/invalid-credential": "Correo o contraseña incorrectos.",
+    "auth/network-request-failed": "No se pudo conectar. Revisa tu internet.",
+    "permission-denied": "Firestore rechazó la operación. Revisa que hayas instalado las reglas de seguridad indicadas."
+  };
+  errorBox.textContent = messages[error.code] || error.message || "Ocurrió un error. Intenta nuevamente.";
+}
+function setBusy(value) {
+  busy = value;
+  ["cfSignIn","cfSignUp","cfResetPassword"].forEach(id => { const el=$(id); if(el) el.disabled=value; });
+}
+function workspaceIdFor(uid) { return "biz_" + uid; }
+
+async function ensureWorkspace(user) {
+  const businessId = workspaceIdFor(user.uid);
+  const businessRef = doc(db, "businesses", businessId);
+  const memberRef = doc(db, "businesses", businessId, "members", user.uid);
+  await runTransaction(db, async tx => {
+    const businessSnap = await tx.get(businessRef);
+    const memberSnap = await tx.get(memberRef);
+    if (!businessSnap.exists()) {
+      tx.set(businessRef, {
+        name: user.displayName || (user.email ? user.email.split("@")[0] : "Mi negocio"),
+        ownerUid: user.uid,
+        createdAt: serverTimestamp(),
+        schemaVersion: 1
+      });
+    }
+    if (!memberSnap.exists()) {
+      tx.set(memberRef, {
+        uid: user.uid,
+        email: user.email || "",
+        role: "owner",
+        permissions: ["*"],
+        createdAt: serverTimestamp()
+      });
+    }
+  });
+  const profileRef = doc(db, "users", user.uid);
+  const profileSnap = await getDoc(profileRef);
+  if (!profileSnap.exists()) {
+    await setDoc(profileRef, {
+      uid: user.uid,
+      email: user.email || "",
+      businessId,
+      createdAt: serverTimestamp(),
+      schemaVersion: 1
+    });
+  }
+  // Recuperar la base de datos de este negocio. Los datos locales existentes
+  // nunca se suben silenciosamente: el usuario decide si desea importarlos.
+  const cloudRef = appDataRef(businessId);
+  const cloudSnap = await getDoc(cloudRef);
+  if (cloudSnap.exists() && cloudSnap.data()?.data) {
+    const remote = cleanCloudData(cloudSnap.data().data);
+    localStorage.setItem("cotizafacil_db", JSON.stringify(remote));
+    cloudReady = true;
+    // Recargar garantiza que los dos módulos heredados lean la misma copia.
+    if (sessionStorage.getItem("cf_cloud_hydrated") !== user.uid) {
+      sessionStorage.setItem("cf_cloud_hydrated", user.uid);
+      location.reload();
+      return businessId;
+    }
+  } else {
+    const local = currentLocalData();
+    const hasLocalRecords = ["quotes","ingredients","recipes","packages","inventory","suppliers","expenses"]
+      .some(key => Array.isArray(local[key]) && local[key].length > 0);
+    let useLocal = false;
+    if (hasLocalRecords) {
+      useLocal = confirm(
+        "Este negocio todavía no tiene datos en la nube. ¿Quieres importar los datos que están guardados en ESTE dispositivo?\\n\\nAceptar: subirlos a tu espacio de trabajo.\\nCancelar: comenzar con la nube vacía (los datos locales se conservarán como respaldo en este dispositivo)."
+      );
+    }
+    if (useLocal) {
+      await setDoc(cloudRef, {
+        data: cleanCloudData(local),
+        schemaVersion: 1,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        updatedBy: user.uid
+      });
+    } else {
+      const empty = cleanCloudData({});
+      localStorage.setItem("cotizafacil_db", JSON.stringify(empty));
+      await setDoc(cloudRef, {
+        data: empty,
+        schemaVersion: 1,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        updatedBy: user.uid
+      });
+      if (sessionStorage.getItem("cf_cloud_hydrated") !== user.uid) {
+        sessionStorage.setItem("cf_cloud_hydrated", user.uid);
+        location.reload();
+        return businessId;
+      }
+    }
+    cloudReady = true;
+  }
+  return businessId;
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (busy) return;
+  setBusy(true); errorBox.textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, $("cfAuthEmail").value.trim(), $("cfAuthPassword").value);
+  } catch (error) { showError(error); }
+  finally { setBusy(false); }
+});
+
+$("cfSignUp").addEventListener("click", async () => {
+  if (busy) return;
+  setBusy(true); errorBox.textContent = "";
+  try {
+    const credential = await createUserWithEmailAndPassword(auth, $("cfAuthEmail").value.trim(), $("cfAuthPassword").value);
+    const displayName = $("cfAuthEmail").value.trim().split("@")[0];
+    await updateProfile(credential.user, { displayName });
+    await ensureWorkspace(credential.user);
+  } catch (error) { showError(error); }
+  finally { setBusy(false); }
+});
+
+$("cfResetPassword").addEventListener("click", async () => {
+  const email = $("cfAuthEmail").value.trim();
+  if (!email) { errorBox.textContent = "Escribe primero tu correo electrónico."; return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    errorBox.style.color = "#176b50";
+    errorBox.textContent = "Enviamos un enlace para restablecer tu contraseña.";
+  } catch (error) { errorBox.style.color = "#b42318"; showError(error); }
+});
+$("cfSignOut").addEventListener("click", async () => { cloudReady = false; clearTimeout(saveTimer); await signOut(auth); });
+
+onAuthStateChanged(auth, async user => {
+  errorBox.textContent = "";
+  if (!user) {
+    gate.style.display = "grid";
+    $("cfAccountBar").style.display = "none";
+    message.textContent = "Inicia sesión o crea tu cuenta para continuar.";
+    return;
+  }
+  try {
+    message.textContent = "Preparando tu espacio de trabajo…";
+    await ensureWorkspace(user);
+    gate.style.display = "none";
+    $("cfAccountBar").style.display = "block";
+    $("cfAccountEmail").textContent = user.email || "Cuenta activa";
+    document.documentElement.dataset.firebaseAuth = "ready";
+    cloudReady = true;
+    syncStatus("Sincronizado");
+    window.dispatchEvent(new CustomEvent("cotizafacil:authenticated", { detail: { uid: user.uid, email: user.email, businessId: workspaceIdFor(user.uid) } }));
+  } catch (error) {
+    gate.style.display = "grid";
+    showError(error);
+  }
+});
+</script>
+
+</body></html>
