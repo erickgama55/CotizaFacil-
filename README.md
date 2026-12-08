@@ -1,184 +1,143 @@
-CotizaFácil 5.0
+CotizaFácil 6.0
 
-Sistema de gestión, cotizaciones y control de rentabilidad para negocios de eventos, restaurantes y servicios de catering.
-
-CotizaFácil es una aplicación web diseñada para facilitar la administración de cotizaciones, clientes, recetas, insumos, inventario, gastos y eventos desde una sola plataforma.
-
-Su objetivo es ayudar a los negocios a calcular costos reales, organizar sus operaciones y conocer la rentabilidad de cada evento.
-
-⸻
-
-Módulos disponibles
-
-1. Resumen del negocio
-
-* Indicadores de cotizaciones activas.
-* Valor cotizado y pagos recibidos.
-* Saldos pendientes.
-* Utilidad estimada.
-* Próximos eventos y actividad reciente.
-* Alertas operativas.
-
-2. Cotizaciones
-
-* Creación y administración de cotizaciones.
-* Registro de clientes y datos del evento.
-* Cálculo de costos y precios.
-* Control de anticipos, pagos y saldos.
-* Estados de cotización.
-* Historial, duplicación e impresión.
-* Exportación de información.
-
-3. Recetas
-
-* Registro de recetas.
-* Cálculo de costos por porción.
-* Control de ingredientes y cantidades.
-* Consideración de mermas y preparación.
-
-4. Ingredientes e insumos
-
-* Catálogo de ingredientes.
-* Registro de unidades de compra.
-* Precios y costos base.
-* Consulta y búsqueda de insumos.
-
-5. Paquetes
-
-* Organización de paquetes y propuestas para eventos.
-
-6. Calendario
-
-* Visualización de eventos.
-* Organización de fechas.
-* Consulta de eventos programados.
-
-7. Clientes
-
-* Directorio generado a partir de las cotizaciones.
-* Historial de cotizaciones por cliente.
-* Consulta de datos de contacto.
-* Seguimiento de actividad comercial.
-
-8. Rentabilidad
-
-* Comparación entre ventas y costos.
-* Cálculo de utilidad.
-* Margen de rentabilidad.
-* Reportes por periodo.
-* Exportación de resultados.
-
-9. Inventario
-
-* Control de existencias.
-* Stock mínimo.
-* Registro de entradas y salidas.
-* Historial de movimientos.
-* Valor estimado del inventario.
-* Administración de proveedores.
-
-10. Finanzas
-
-* Registro de egresos.
-* Clasificación de gastos.
-* Asociación de gastos a eventos.
-* Consulta de ingresos, egresos y saldos.
-* Exportación de movimientos.
-
-11. Equipo
-
-* Preparación de colaboradores.
-* Configuración de roles y permisos.
-* Registro local de colaboradores pendientes de integración con Firebase.
-
-12. Ajustes y respaldos
-
-* Configuración del negocio.
-* Exportación de respaldos.
-* Importación de información.
-* Almacenamiento local del navegador.
-
-⸻
-
-Tecnologías
-
-Tecnología	Función
-HTML5	Estructura de la aplicación
-CSS3	Diseño adaptable
-JavaScript	Lógica y funcionalidades
-LocalStorage	Persistencia local actual
-GitHub	Control de versiones y código fuente
-Cloudflare Workers	Publicación de la aplicación
-Firebase Authentication	Servicio preparado para autenticación
-Cloud Firestore	Base de datos preparada para integración
-
-⸻
+Sistema de gestión y cotización para restaurantes, negocios de alimentos y servicios de eventos.
 
 Estado del proyecto
 
-Versión actual: 5.0
+Versión: 6.0
+Estado: Integración de autenticación y sincronización en fase de validación.
+Repositorio: GitHub
+Despliegue: Cloudflare Workers
+Base de datos: Firebase Firestore
+Autenticación: Firebase Authentication (correo y contraseña).
 
-La aplicación cuenta con módulos funcionales y almacenamiento local mediante el navegador.
+Tecnologías
 
-Infraestructura configurada
+* HTML, CSS y JavaScript.
+* Firebase Authentication.
+* Cloud Firestore.
+* Cloudflare Workers.
+* GitHub para control de versiones y despliegue automático.
 
-* Repositorio de GitHub.
-* Despliegue mediante Cloudflare Workers.
-* Proyecto independiente de Firebase para CotizaFácil.
-* Firebase Authentication habilitado.
-* Base de datos Cloud Firestore creada.
+Configuración
 
-Funcionalidades pendientes de integración
+El proyecto utiliza Firebase con el identificador:
 
-* Registro e inicio de sesión de usuarios.
-* Recuperación de contraseñas.
-* Sincronización de información con Firestore.
-* Espacios de trabajo privados por negocio.
-* Arquitectura multiempresa (multi-tenant).
-* Roles y permisos efectivos para colaboradores.
-* Invitaciones seguras de usuarios.
-* Backend para operaciones administrativas.
-* Sincronización entre dispositivos.
-* Notificaciones push en segundo plano.
+cotizafacil-9e0a2
 
-Importante: La configuración de los servicios Firebase no significa que la aplicación ya esté conectada a ellos. La integración y las reglas de seguridad están pendientes.
+La aplicación utiliza autenticación por correo electrónico y contraseña.
+
+Los datos del negocio se organizan bajo:
+
+businesses/{businessId}
+
+La información sincronizada de la aplicación se almacena en:
+
+businesses/{businessId}/appData/v6
+
+Los respaldos se almacenan en:
+
+businesses/{businessId}/backups
+
+Los miembros del negocio se registran en:
+
+businesses/{businessId}/members/{uid}
+
+Las invitaciones se registran en:
+
+businesses/{businessId}/invitations
+
+Inicio de sesión y espacio de trabajo
+
+Al iniciar sesión, la aplicación:
+
+1. Comprueba la autenticación del usuario.
+2. Identifica su espacio de trabajo.
+3. Comprueba si existe el documento del negocio.
+4. Crea el negocio si todavía no existe.
+5. Comprueba y registra la membresía del propietario.
+6. Comprueba el perfil del usuario.
+7. Consulta los datos sincronizados en Firestore.
+8. Inicializa la sincronización en tiempo real.
+
+La inicialización utiliza operaciones secuenciales para facilitar la identificación de errores de permisos.
+
+Datos locales y sincronización
+
+La aplicación conserva los datos locales en el navegador mediante localStorage.
+
+Cuando el espacio de trabajo todavía no tiene información en la nube y existen registros locales, se muestra una confirmación:
+
+* Aceptar: importa los datos locales al espacio de trabajo.
+* Cancelar: comienza con la nube vacía y conserva una copia local de respaldo.
+
+Los datos anteriores no deben eliminarse manualmente durante la validación.
+
+La sincronización utiliza revisiones para detectar cambios simultáneos y evitar sobrescrituras accidentales.
+
+Seguridad de Firestore
+
+Las reglas de seguridad controlan el acceso a:
+
+* Perfiles de usuario.
+* Negocios.
+* Membresías.
+* Datos sincronizados.
+* Respaldos.
+* Invitaciones.
+
+El propietario tiene acceso administrativo a su negocio.
+
+La lectura y escritura de los datos sincronizados requieren una membresía activa o la condición de propietario contemplada en las reglas.
+
+Importante: la creación de invitaciones pendientes todavía no equivale a una aceptación de invitación ni concede acceso automático a otro usuario. El flujo completo de invitaciones y los permisos independientes por módulo están pendientes de implementación y validación.
+
+Instalación y despliegue
+
+1. Abrir el repositorio de CotizaFácil en GitHub.
+2. Reemplazar el archivo index.html por la versión actualizada.
+3. Guardar los cambios en la rama main.
+4. Cloudflare Workers realiza el despliegue automáticamente desde GitHub.
+5. Comprobar que la aplicación cargue correctamente.
+6. Iniciar sesión y verificar la conexión con Firestore.
+
+No es necesario publicar manualmente en Netlify.
+
+Firebase y costos
+
+El proyecto está diseñado para trabajar con el plan gratuito Firebase Spark.
+
+No se deben activar:
+
+* Firebase Blaze.
+* Cloud Functions de pago.
+* Servicios que requieran habilitar facturación.
+
+El uso debe mantenerse dentro de los límites gratuitos disponibles.
+
+Validaciones pendientes
+
+Antes de considerar estable la versión 6.0, comprobar:
+
+* [ ]	Inicio de sesión.
+* [ ]	Creación del espacio de trabajo.
+* [ ]	Registro de la membresía del propietario.
+* [ ]	Lectura y escritura de appData/v6.
+* [ ]	Sincronización entre dispositivos.
+* [ ]	Creación y recuperación de respaldos.
+* [ ]	Manejo de conflictos de sincronización.
+* [ ]	Invitaciones mediante enlace.
+* [ ]	Aceptación de invitaciones.
+* [ ]	Permisos efectivos por módulo.
+* [ ]	Revocación de acceso a colaboradores.
+
+Política de conservación de datos
+
+No eliminar cuentas de Firebase Authentication ni documentos de Firestore durante las pruebas sin una instrucción expresa.
+
+Los datos de demostración anteriores pueden conservarse como respaldo y no deben importarse automáticamente a la nueva ubicación de datos.
 
 ⸻
 
-Arquitectura prevista
-
-CotizaFácil evolucionará hacia una plataforma multiempresa.
-
-Cada negocio tendrá un espacio de trabajo independiente, con información privada y acceso controlado.
-
-La arquitectura prevista contempla:
-
-* Firebase Authentication para gestionar identidades.
-* Cloud Firestore para almacenar información.
-* Cloudflare Workers para operaciones de backend.
-* Reglas de seguridad para aislar los datos de cada negocio.
-* Roles y permisos para propietarios y colaboradores.
-
-Los permisos administrativos y las invitaciones deberán validarse mediante operaciones seguras del backend.
-
-⸻
-
-Despliegue
-
-Aplicación pública:
-
-https://cotizafacil.erickgm55.workers.dev/
-
-Repositorio:
-
-https://github.com/erickgama55/CotizaFacil-
-
-Los cambios se administran mediante GitHub y se publican a través de la integración de despliegue de Cloudflare Workers.
-
-⸻
-
-Desarrollo
-
-CotizaFácil se encuentra en desarrollo activo. La prioridad es evolucionar de una aplicación local a una plataforma comercial en la nube, conservando los módulos existentes y garantizando la privacidad de los datos de cada negocio.
-
-CotizaFácil 5.0 — Cotiza mejor. Controla tus costos. Conoce tu rentabilidad.
+CotizaFácil 6.0
+Sistema de gestión y cotización para negocios.
